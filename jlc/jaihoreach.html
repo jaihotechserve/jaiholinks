@@ -1,0 +1,450 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f8f7f3">
+  <title>Jaiho Reach — Jaiho Ecosystem</title>
+  <meta name="description" content="Jaiho Reach helps businesses establish their complete digital presence.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: #f8f7f3;
+      color: #292a25;
+      font-family: 'DM Sans', sans-serif;
+      padding: 42px 20px 28px;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      max-width: 760px;
+      width: 100%;
+      margin: auto;
+    }
+
+    .back {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: #85847c;
+      font-size: 13px;
+      margin-bottom: 42px;
+      transition: color .2s;
+    }
+
+    .back:hover { color: #292a25; }
+
+    .hero { text-align: center; margin-bottom: 42px; }
+
+    .logo {
+      width: 76px;
+      height: 76px;
+      margin: 0 auto 20px;
+      display: grid;
+      place-items: center;
+      border-radius: 24px;
+      background: #f5eade;
+      color: #9b6840;
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -2px;
+    }
+
+    .eyebrow {
+      color: #96938a;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(40px, 7vw, 54px);
+      font-weight: 600;
+      letter-spacing: -1.5px;
+      margin-bottom: 12px;
+    }
+
+    .tagline {
+      max-width: 510px;
+      margin: auto;
+      color: #77776f;
+      font-size: 15px;
+      line-height: 1.8;
+    }
+
+    .hero-actions {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 23px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 17px;
+      border-radius: 30px;
+      border: 1px solid #e6e3dc;
+      background: #fff;
+      font-size: 12px;
+      font-weight: 600;
+      transition: all .2s ease;
+    }
+
+    .pill:hover {
+      transform: translateY(-2px);
+      border-color: #c9b49e;
+      box-shadow: 0 5px 16px rgba(60, 45, 30, .05);
+    }
+
+    .pill.primary {
+      background: #9b6840;
+      border-color: #9b6840;
+      color: #fff;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin: 34px 0 42px;
+    }
+
+    .stat {
+      padding: 19px 10px;
+      text-align: center;
+      background: #fff;
+      border: 1px solid #eeece6;
+      border-radius: 15px;
+    }
+
+    .stat strong {
+      display: block;
+      font-family: 'Playfair Display', serif;
+      font-size: 25px;
+      font-weight: 600;
+      color: #9b6840;
+      margin-bottom: 5px;
+    }
+
+    .stat span {
+      color: #85847c;
+      font-size: 10px;
+      line-height: 1.5;
+    }
+
+    .section { margin-top: 40px; }
+
+    .section-heading {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .section-heading h2 {
+      color: #85847c;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.6px;
+      text-transform: uppercase;
+    }
+
+    .section-heading::after {
+      content: "";
+      height: 1px;
+      flex: 1;
+      background: #e8e6df;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .service {
+      min-height: 112px;
+      padding: 19px;
+      background: #fff;
+      border: 1px solid #eeece6;
+      border-radius: 15px;
+      transition: transform .22s, box-shadow .22s, border-color .22s;
+    }
+
+    .service:hover {
+      transform: translateY(-3px);
+      border-color: #e1d4c6;
+      box-shadow: 0 9px 24px rgba(50, 40, 25, .05);
+    }
+
+    .service-icon {
+      width: 35px;
+      height: 35px;
+      display: grid;
+      place-items: center;
+      border-radius: 11px;
+      background: #f7f0e9;
+      color: #9b6840;
+      font-size: 16px;
+      margin-bottom: 13px;
+    }
+
+    .service h3 {
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .service p {
+      color: #85847c;
+      font-size: 11px;
+      line-height: 1.7;
+    }
+
+    .process {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .step {
+      padding: 16px;
+      border: 1px solid #eeece6;
+      background: #fff;
+      border-radius: 14px;
+    }
+
+    .step-number {
+      color: #b38a65;
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      margin-bottom: 8px;
+    }
+
+    .step h3 { font-size: 13px; margin-bottom: 5px; }
+
+    .step p {
+      color: #85847c;
+      font-size: 11px;
+      line-height: 1.6;
+    }
+
+    .cta {
+      margin-top: 42px;
+      padding: 30px 24px;
+      background: #f1e9df;
+      border-radius: 18px;
+      text-align: center;
+    }
+
+    .cta h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 25px;
+      font-weight: 600;
+      margin-bottom: 9px;
+    }
+
+    .cta p {
+      color: #777065;
+      font-size: 13px;
+      line-height: 1.7;
+      margin-bottom: 18px;
+    }
+
+    footer {
+      margin-top: 48px;
+      padding-top: 22px;
+      border-top: 1px solid #e8e6df;
+      text-align: center;
+      color: #929189;
+      font-size: 12px;
+      line-height: 1.9;
+    }
+
+    footer strong { color: #55564f; }
+
+    @media (max-width: 560px) {
+      body { padding: 28px 16px 22px; }
+      .back { margin-bottom: 32px; }
+      .stats { grid-template-columns: repeat(2, 1fr); }
+      .grid { grid-template-columns: 1fr; }
+      .process { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 360px) {
+      .process { grid-template-columns: 1fr; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="container">
+
+    <a class="back" href="../index.html">
+      <span aria-hidden="true">←</span> Create your own link page
+    </a>
+
+    <header class="hero">
+      <div class="logo">JR</div>
+      <p class="eyebrow">A Jaiho Digital Subsidiary</p>
+      <h1>Jaiho Reach</h1>
+      <p class="tagline">
+        From setup to digital success. Helping businesses establish their
+        complete digital presence across platforms.
+      </p>
+
+      <div class="hero-actions">
+        <a class="pill primary" href="https://jaiho-digital.onrender.com/org_sub_pages/jaiho_reach.html" target="_blank" rel="noopener noreferrer">
+          Visit Official Website ↗
+        </a>
+        <a class="pill" href="https://www.instagram.com/jaihoreach/" target="_blank" rel="noopener noreferrer">
+          Instagram ↗
+        </a>
+      </div>
+    </header>
+
+    <section class="stats" aria-label="Jaiho Reach website statistics">
+      <div class="stat">
+        <strong>100+</strong>
+        <span>Businesses Launched</span>
+      </div>
+      <div class="stat">
+        <strong>6+</strong>
+        <span>Platforms Covered</span>
+      </div>
+      <div class="stat">
+        <strong>24h</strong>
+        <span>Average Setup Time</span>
+      </div>
+      <div class="stat">
+        <strong>100%</strong>
+        <span>Client Satisfaction</span>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-heading"><h2>What We Offer</h2></div>
+
+      <div class="grid">
+        <article class="service">
+          <div class="service-icon">✉</div>
+          <h3>Professional Email</h3>
+          <p>Custom branded email addresses, professional signatures and domain setup.</p>
+        </article>
+
+        <article class="service">
+          <div class="service-icon">⌖</div>
+          <h3>Google Business</h3>
+          <p>Google Business Profile setup and local search visibility optimization.</p>
+        </article>
+
+        <article class="service">
+          <div class="service-icon">◎</div>
+          <h3>Social Media</h3>
+          <p>Business presence across Instagram, Facebook, YouTube and Pinterest.</p>
+        </article>
+
+        <article class="service">
+          <div class="service-icon">▣</div>
+          <h3>Website Development</h3>
+          <p>Professional, responsive websites developed with the Jaiho TechServe team.</p>
+        </article>
+
+        <article class="service">
+          <div class="service-icon">⌕</div>
+          <h3>SEO Optimization</h3>
+          <p>Search optimization to improve online visibility and organic reach.</p>
+        </article>
+
+        <article class="service">
+          <div class="service-icon">▥</div>
+          <h3>Analytics Setup</h3>
+          <p>Analytics integration to track, understand and measure digital growth.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-heading"><h2>Our Process</h2></div>
+
+      <div class="process">
+        <article class="step">
+          <div class="step-number">01</div>
+          <h3>Discovery</h3>
+          <p>Understand your business, goals and requirements.</p>
+        </article>
+
+        <article class="step">
+          <div class="step-number">02</div>
+          <h3>Email Setup</h3>
+          <p>Set up professional branded email accounts.</p>
+        </article>
+
+        <article class="step">
+          <div class="step-number">03</div>
+          <h3>Google Profile</h3>
+          <p>Create your Google Business presence.</p>
+        </article>
+
+        <article class="step">
+          <div class="step-number">04</div>
+          <h3>Social Presence</h3>
+          <p>Establish consistent business profiles across platforms.</p>
+        </article>
+
+        <article class="step">
+          <div class="step-number">05</div>
+          <h3>Website</h3>
+          <p>Build your professional business website.</p>
+        </article>
+
+        <article class="step">
+          <div class="step-number">06</div>
+          <h3>Launch</h3>
+          <p>SEO setup, analytics integration and go-live.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="cta">
+      <h2>Ready to Reach Further?</h2>
+      <p>
+        Take your business online and build a complete digital presence
+        with Jaiho Reach.
+      </p>
+      <a class="pill primary" href="mailto:jaihodigital@gmail.com">
+        Get Started Today ↗
+      </a>
+    </section>
+
+    <footer>
+      <strong>Part of the Jaiho Ecosystem</strong><br>
+      A division of Jaiho Digital<br>
+      Tech for Earth. Tech for All.
+    </footer>
+
+  </main>
+</body>
+</html>
