@@ -1,0 +1,693 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f8f7f3">
+  <meta name="description" content="Arshvir — Engineer, AI/ML enthusiast, software developer, creator and lifelong learner.">
+  <title>Arshvir — Personal Links</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #f8f7f3;
+      --surface: #ffffff;
+      --text: #292a25;
+      --muted: #85847c;
+      --line: #eae8e1;
+      --accent: #657b70;
+      --accent-soft: #edf2ee;
+      --warm: #f3ede4;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      padding: 28px 20px 30px;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 900px;
+      margin: auto;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 36px;
+    }
+
+    .brand {
+      font-family: 'Playfair Display', serif;
+      font-size: 20px;
+      font-weight: 600;
+      letter-spacing: -.5px;
+    }
+
+    .back {
+      color: var(--muted);
+      font-size: 12px;
+      transition: color .2s;
+    }
+
+    .back:hover { color: var(--text); }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr 180px;
+      align-items: center;
+      gap: 30px;
+      padding: 36px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      margin-bottom: 24px;
+      overflow: hidden;
+    }
+
+    .hero-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--accent);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .hero-label::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #8ca18f;
+    }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(43px, 7vw, 64px);
+      line-height: 1.05;
+      letter-spacing: -2px;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    .role {
+      color: #74756e;
+      font-size: 14px;
+      font-weight: 500;
+      margin-bottom: 15px;
+    }
+
+    .intro {
+      max-width: 550px;
+      color: #85847c;
+      font-size: 13px;
+      line-height: 1.9;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin-top: 23px;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 16px;
+      border: 1px solid var(--line);
+      border-radius: 30px;
+      font-size: 11px;
+      font-weight: 600;
+      transition: all .2s ease;
+    }
+
+    .button:hover {
+      transform: translateY(-2px);
+      border-color: #c6d0c8;
+      box-shadow: 0 5px 15px rgba(40, 50, 40, .05);
+    }
+
+    .button.primary {
+      background: var(--accent);
+      color: white;
+      border-color: var(--accent);
+    }
+
+    .portrait-wrap {
+      width: 160px;
+      height: 190px;
+      justify-self: end;
+      overflow: hidden;
+      border-radius: 18px;
+      background: var(--warm);
+    }
+
+    .portrait-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+    }
+
+    .quick-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin-bottom: 38px;
+    }
+
+    .quick-links a {
+      padding: 9px 13px;
+      background: #f0efe9;
+      border: 1px solid #e9e7df;
+      border-radius: 30px;
+      color: #686960;
+      font-size: 11px;
+      transition: all .2s;
+    }
+
+    .quick-links a:hover {
+      background: #fff;
+      border-color: #cbd3cb;
+      color: var(--text);
+    }
+
+    .section {
+      margin-top: 36px;
+      scroll-margin-top: 24px;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+      margin-bottom: 14px;
+    }
+
+    .section-header h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      font-weight: 600;
+      letter-spacing: -.3px;
+    }
+
+    .section-count {
+      color: #a09f96;
+      font-size: 10px;
+      letter-spacing: 1px;
+    }
+
+    .section-description {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.7;
+      margin: -5px 0 15px;
+    }
+
+    .link-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 11px;
+    }
+
+    .link-card {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-height: 76px;
+      padding: 13px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+    }
+
+    .link-card:hover {
+      transform: translateY(-3px);
+      border-color: #d2d9d1;
+      box-shadow: 0 8px 22px rgba(35, 45, 35, .045);
+    }
+
+    .link-icon {
+      flex: 0 0 38px;
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      border-radius: 11px;
+      background: var(--accent-soft);
+      color: #62786b;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: -.5px;
+    }
+
+    .link-info {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .link-info h3 {
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .link-info p {
+      color: #99988f;
+      font-size: 10px;
+      line-height: 1.5;
+      overflow-wrap: anywhere;
+    }
+
+    .external {
+      color: #b1b0a7;
+      font-size: 13px;
+      align-self: flex-start;
+      margin-left: auto;
+    }
+
+    .featured {
+      padding: 23px;
+      background: var(--warm);
+      border: 1px solid #eae2d6;
+      border-radius: 17px;
+    }
+
+    .featured h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 21px;
+      font-weight: 600;
+      margin-bottom: 7px;
+    }
+
+    .featured p {
+      color: #77736c;
+      font-size: 12px;
+      line-height: 1.8;
+      margin-bottom: 15px;
+    }
+
+    .featured a {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 11px;
+      font-weight: 700;
+      color: #697b6d;
+    }
+
+    .footer {
+      margin-top: 55px;
+      padding-top: 22px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+      flex-wrap: wrap;
+      color: #96958c;
+      font-size: 11px;
+      line-height: 1.8;
+    }
+
+    .footer strong { color: #5e625b; }
+
+    @media (max-width: 720px) {
+      .link-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .hero { grid-template-columns: 1fr 130px; padding: 26px; }
+      .portrait-wrap { width: 125px; height: 155px; }
+    }
+
+    @media (max-width: 520px) {
+      body { padding: 18px 14px 24px; }
+      .hero {
+        grid-template-columns: 1fr;
+        padding: 24px 20px;
+        gap: 22px;
+      }
+      .portrait-wrap {
+        grid-row: 1;
+        justify-self: start;
+        width: 104px;
+        height: 116px;
+        border-radius: 16px;
+      }
+      h1 { font-size: 48px; }
+      .link-grid { grid-template-columns: 1fr; }
+      .section-header h2 { font-size: 20px; }
+      .topbar { margin-bottom: 22px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="container">
+
+    <nav class="topbar">
+      <a class="brand" href="../index.html">Jaiho Links.</a>
+      <a class="back" href="../index.html">← Made with Jaiho Links</a>
+    </nav>
+
+    <header class="hero">
+      <div class="hero-content">
+        <p class="hero-label">Personal Profile · Engineer & Creator</p>
+        <h1>Hi, I'm<br>Arshvir.</h1>
+        <p class="role">Engineer · AI/ML · Software Development</p>
+        <p class="intro">
+          Building intelligent systems, scalable software and exploring the
+          intersection of technology and creativity. Also a traveler, blogger,
+          photographer, story collector and lifelong learner.
+        </p>
+
+        <div class="hero-actions">
+          <a class="button primary" href="https://arshvir.is-a.dev/" target="_blank" rel="noopener noreferrer">
+            Personal Website ↗
+          </a>
+          <a class="button" href="https://avarshvir.github.io/arshvir/projects.html" target="_blank" rel="noopener noreferrer">
+            Explore Projects ↗
+          </a>
+        </div>
+      </div>
+
+      <div class="portrait-wrap">
+        <img
+          src="https://avarshvir.github.io/arshvir/images/arshvir.jpeg"
+          alt="Arshvir's profile portrait"
+          loading="eager"
+          onerror="this.style.display='none';"
+        >
+      </div>
+    </header>
+
+    <nav class="quick-links" aria-label="Jump to category">
+      <a href="#professional">Professional</a>
+      <a href="#development">Development</a>
+      <a href="#writing">Writing</a>
+      <a href="#coding">Coding</a>
+      <a href="#research">Research</a>
+      <a href="#social">Social</a>
+      <a href="#youtube">YouTube</a>
+    </nav>
+
+    <section class="section" id="professional">
+      <div class="section-header">
+        <h2>Professional & Portfolio</h2>
+        <span class="section-count">01 / CAREER</span>
+      </div>
+      <p class="section-description">
+        My professional identity, work, projects and career presence.
+      </p>
+
+      <div class="link-grid">
+        <a class="link-card" href="https://arshvir.is-a.dev/" target="_blank" rel="noopener noreferrer">
+          <span class="link-icon">WEB</span>
+          <span class="link-info"><h3>Personal Website</h3><p>arshvir.is-a.dev</p></span>
+          <span class="external">↗</span>
+        </a>
+
+        <a class="link-card" href="https://in.linkedin.com/in/arshvir-995a91203" target="_blank" rel="noopener noreferrer">
+          <span class="link-icon">in</span>
+          <span class="link-info"><h3>LinkedIn</h3><p>Professional network</p></span>
+          <span class="external">↗</span>
+        </a>
+
+        <a class="link-card" href="https://avarshvir.github.io/arshvir/ARSHVIR's_RESUME.pdf" target="_blank" rel="noopener noreferrer">
+          <span class="link-icon">CV</span>
+          <span class="link-info"><h3>Resume</h3><p>Experience & qualifications</p></span>
+          <span class="external">↗</span>
+        </a>
+
+        <a class="link-card" href="https://avarshvir.github.io/arshvir/projects.html" target="_blank" rel="noopener noreferrer">
+          <span class="link-icon">✳</span>
+          <span class="link-info"><h3>Projects Portfolio</h3><p>Selected work and projects</p></span>
+          <span class="external">↗</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="section" id="development">
+      <div class="section-header">
+        <h2>Developer Ecosystem</h2>
+        <span class="section-count">02 / BUILD</span>
+      </div>
+      <p class="section-description">
+        Code repositories, AI models, packages, containers and development work.
+      </p>
+
+      <div class="link-grid">
+        <a class="link-card" href="https://github.com/avarshvir" target="_blank" rel="noopener noreferrer">
+          <span class="link-icon">GH</span>
+          <span class="link-info"><h3>GitHub</h3><p>avarshvir · Code repositories</p></span>
+          <span class="external">↗</span>
+        </a>
+
+        <a class="link-card" href="https://huggingface.co/arshvir" target="_blank" rel="noopener noreferrer">
+          <span class="link-icon">HF</span>
+          <span class="link-info"><h3>Hugging Face</h3><p>Models and AI projects</p></span>
+          <span class="external">↗</span>
+        </a>
+
+        <a class="link-card" href="https://gitlab.com/arshvir" target="_blank" rel="noopener noreferrer">
+          <span class="link-icon">GL</span>
+          <span class="link-info"><h3>GitLab</h3><p>Repositories and development</p></span>
+          <span class="external">↗</span>
+        </a>
+
+        <a class="link-card" href="https://hub.docker.com/u/arshvir" target="_blank" rel="noopener noreferrer">
+          <span class="link-icon">DK</span>
+          <span class="link-info"><h3>Docker Hub</h3><p>Container images</p></span>
+          <span class="external">↗</span>
+        </a>
+
+        <a class="link-card" href="https://pypi.org/search/?q=avarshvir" target="_blank" rel="noopener noreferrer">
+          <span class="link-icon">Py</span>
+          <span class="link-info"><h3>PyPI</h3><p>Python packages</p></span>
+          <span class="external">↗</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="section" id="writing">
+      <div class="section-header">
+        <h2>Writing & Knowledge</h2>
+        <span class="section-count">03 / IDEAS</span>
+      </div>
+      <p class="section-description">
+        Articles, technical writing, tutorials and thoughts.
+      </p>
+
+      <div class="link-grid">
+        <a class="link-card" href="https://medium.com/@arshvir21303031" target="_blank" rel="noopener noreferrer">
+          <span class="link-icon">M</span>
+          <span class="link-info"><h3>Medium</h3><p>Articles and stories</p></span>
+          <span class="external">↗</span>
+        </a>
+
+        <a class="link-card" href="https://dev.to/arshvir" target="_blank" rel="noopener noreferrer">
+          <span class="link-icon">DEV</span>
+          <span class="link-info"><h3>DEV Community</h3><p>Developer articles</p></span>
+          <span class="external">↗</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="section" id="coding">
+      <div class="section-header">
+        <h2>Coding & Developer Community</h2>
+        <span class="section-count">04 / PRACTICE</span>
+      </div>
+      <p class="section-description">
+        Problem solving, programming practice and developer communities.
+      </p>
+
+      <div class="link-grid">
+        <a class="link-card" href="https://codeforces.com/profile/arshvir7" target="_blank" rel="noopener noreferrer">
+          <span class="link-icon">CF</span>
+          <span class="link-info"><h3>Codeforces</h3><p>Competitive programming</p></span>
+          <span class="external">↗</span>
+        </a>
+
+        <a class="link-card" href="https://leetcode.com/u/avarshvir/" target="_blank" rel="noopener noreferrer">
+          <span class="link-icon">LC</span>
+          <span class="link-info"><h3>LeetCode</h3><p>DSA and coding practice</p></span>
+          <span class="external">↗</span>
+        </a>
+
+        <a class="link-card" href="https://stackoverflow.com/users/17771039/arshvir" target="_blank" rel="noopener noreferrer">
+          <span class="link-icon">SO</span>
+          <span class="link-info"><h3>Stack Overflow</h3><p>Questions and answers</p></span>
+          <span class="external">↗</span>
+        </a>
+
+        <a class="link-card" href="https://coderlegion.com/user/arshvir" target="_blank" rel="noopener noreferrer">
+          <span class="link-icon">CL</span>
+          <span class="link-info"><h3>Coder Legion</h3><p>Developer community</p></span>
+          <span class="external">↗</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="section" id="research">
+      <div class="section-header">
+        <h2>Research & Academic Identity</h2>
+        <span class="section-count">05 / RESEARCH</span>
+      </div>
+      <p class="section-description">
+        Research identity and scholarly profile.
+      </p>
+
+      <div class="link-grid">
+        <a class="link-card" href="https://orcid.org/0009-0008-2246-2253" target="_blank" rel="noopener noreferrer">
+          <span class="link-icon">iD</span>
+          <span class="link-info"><h3>ORCID</h3><p>Researcher identifier</p></span>
+          <span class="external">↗</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="section" id="social">
+      <div class="section-header">
+        <h2>Social & Community</h2>
+        <span class="section-count">06 / CONNECT</span>
+      </div>
+      <p class="section-description">
+        Find me across social networks and online communities.
+      </p>
+
+      <div class="link-grid">
+        <a class="link-card" href="https://www.instagram.com/avarshvir/" target="_blank" rel="noopener noreferrer">
+          <span class="link-icon">IG</span>
+          <span class="link-info"><h3>Instagram</h3><p>@avarshvir</p></span>
+          <span class="external">↗</span>
+        </a>
+
+        <a class="link-card" href="https://www.facebook.com/arsh.vir.73" target="_blank" rel="noopener noreferrer">
+          <span class="link-icon">f</span>
+          <span class="link-info"><h3>Facebook</h3><p>Personal profile</p></span>
+          <span class="external">↗</span>
+        </a>
+
+        <a class="link-card" href="https://x.com/arshvir3972" target="_blank" rel="noopener noreferrer">
+          <span class="link-icon">X</span>
+          <span class="link-info"><h3>X</h3><p>@arshvir3972</p></span>
+          <span class="external">↗</span>
+        </a>
+
+        <a class="link-card" href="https://pinterest.com/avarshvir" target="_blank" rel="noopener noreferrer">
+          <span class="link-icon">P</span>
+          <span class="link-info"><h3>Pinterest</h3><p>@avarshvir</p></span>
+          <span class="external">↗</span>
+        </a>
+
+        <a class="link-card" href="https://mastodon.social/@arshvir" target="_blank" rel="noopener noreferrer">
+          <span class="link-icon">M</span>
+          <span class="link-info"><h3>Mastodon</h3><p>@arshvir@mastodon.social</p></span>
+          <span class="external">↗</span>
+        </a>
+
+        <a class="link-card" href="https://www.threads.net/@avarshvir" target="_blank" rel="noopener noreferrer">
+          <span class="link-icon">TH</span>
+          <span class="link-info"><h3>Threads</h3><p>@avarshvir</p></span>
+          <span class="external">↗</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="section" id="youtube">
+      <div class="section-header">
+        <h2>YouTube & Creative Channels</h2>
+        <span class="section-count">07 / CREATE</span>
+      </div>
+      <p class="section-description">
+        Technology, vlogs, DIY experiments, creative work and gaming.
+      </p>
+
+      <div class="link-grid">
+        <a class="link-card" href="https://www.youtube.com/@arshvir" target="_blank" rel="noopener noreferrer">
+          <span class="link-icon">YT</span>
+          <span class="link-info"><h3>Arshvir Vlogs</h3><p>@arshvir · Travel and life</p></span>
+          <span class="external">↗</span>
+        </a>
+
+        <a class="link-card" href="https://www.youtube.com/@desi.jugaad" target="_blank" rel="noopener noreferrer">
+          <span class="link-icon">DIY</span>
+          <span class="link-info"><h3>Desi Jugaad</h3><p>DIY and experiments</p></span>
+          <span class="external">↗</span>
+        </a>
+
+        <a class="link-card" href="https://www.youtube.com/@arsh_0.7" target="_blank" rel="noopener noreferrer">
+          <span class="link-icon">TC</span>
+          <span class="link-info"><h3>Techie Channel</h3><p>@arsh_0.7 · Technology</p></span>
+          <span class="external">↗</span>
+        </a>
+
+        <a class="link-card" href="https://www.youtube.com/@arshvirgaming2610" target="_blank" rel="noopener noreferrer">
+          <span class="link-icon">GM</span>
+          <span class="link-info"><h3>Gaming Channel</h3><p>@arshvirgaming2610</p></span>
+          <span class="external">↗</span>
+        </a>
+
+        <a class="link-card" href="https://www.instagram.com/avstudio_07/" target="_blank" rel="noopener noreferrer">
+          <span class="link-icon">AV</span>
+          <span class="link-info"><h3>Personal Studio</h3><p>@avstudio_07 · Instagram</p></span>
+          <span class="external">↗</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="featured">
+        <h3>Curiosity never stops.</h3>
+        <p>
+          From artificial intelligence and software engineering to photography,
+          travel and creative experiments — always learning, building and exploring.
+        </p>
+        <a href="https://arshvir.is-a.dev/" target="_blank" rel="noopener noreferrer">
+          Explore my world ↗
+        </a>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span><strong>Arshvir</strong> · Personal links and online presence</span>
+      <span>Part of <strong>Jaiho Links</strong> · Jaiho Digital</span>
+    </footer>
+
+  </main>
+</body>
+</html>
