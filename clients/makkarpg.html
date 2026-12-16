@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f5f6f3">
+  <meta name="description" content="Makkar PG in Sector 15, Chandigarh. Serving Chandigarh and Mohali.">
+  <title>Makkar PG | Chandigarh</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #25332d;
+      --muted: #6c7972;
+      --green: #426b56;
+      --green-dark: #345541;
+      --line: #e2e8e2;
+      --paper: #ffffff;
+      --bg: #f5f6f3;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      padding: 28px 18px;
+      display: grid;
+      place-items: center;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    a { color: inherit; }
+
+    .card {
+      width: min(100%, 720px);
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: var(--paper);
+      box-shadow: 0 12px 36px rgba(37, 51, 45, .06);
+    }
+
+    .top {
+      padding: 34px clamp(24px, 6vw, 48px) 30px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .eyebrow {
+      margin: 0 0 12px;
+      color: var(--green);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(36px, 8vw, 54px);
+      line-height: 1.08;
+      letter-spacing: -.045em;
+    }
+
+    .subtitle {
+      margin: 12px 0 0;
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1.6;
+    }
+
+    .details {
+      display: grid;
+      grid-template-columns: 1fr 190px;
+      gap: 28px;
+      align-items: center;
+      padding: 28px clamp(24px, 6vw, 48px) 34px;
+    }
+
+    .label {
+      margin: 0 0 6px;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+
+    .value {
+      margin: 0;
+      font-size: 15px;
+      line-height: 1.6;
+    }
+
+    .info-block + .info-block { margin-top: 20px; }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 26px;
+    }
+
+    .button {
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 17px;
+      border: 1px solid var(--green);
+      border-radius: 8px;
+      background: var(--green);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 650;
+      text-decoration: none;
+      transition: background .15s ease, border-color .15s ease;
+    }
+
+    .button:hover { background: var(--green-dark); border-color: var(--green-dark); }
+    .button.secondary { background: #fff; color: var(--green); }
+    .button.secondary:hover { background: #f2f6f2; }
+
+    .qr {
+      margin: 0;
+      padding: 14px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      text-align: center;
+    }
+
+    .qr img { display: block; width: 100%; height: auto; }
+    .qr figcaption { margin-top: 9px; color: var(--muted); font-size: 12px; }
+
+    footer {
+      padding: 14px 24px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      text-align: center;
+      font-size: 12px;
+    }
+
+    @media (max-width: 560px) {
+      body { padding: 16px 12px; }
+      .details { grid-template-columns: 1fr; gap: 24px; }
+      .qr { width: min(190px, 100%); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <header class="top">
+      <p class="eyebrow">Paying Guest Accommodation</p>
+      <h1>Makkar PG</h1>
+      <p class="subtitle">A comfortable place to stay in Sector 15, Chandigarh.</p>
+    </header>
+
+    <section class="details" aria-label="Contact and location">
+      <div>
+        <div class="info-block">
+          <p class="label">Address</p>
+          <p class="value">Sector 15, Chandigarh</p>
+        </div>
+        <div class="info-block">
+          <p class="label">Serving</p>
+          <p class="value">Chandigarh and Mohali</p>
+        </div>
+        <div class="actions">
+          <a class="button" href="https://wa.me/919855829735">WhatsApp us</a>
+          <a class="button secondary" href="https://makkar-pg.vercel.app/" target="_blank" rel="noopener noreferrer">Visit website</a>
+        </div>
+      </div>
+
+      <figure class="qr">
+        <img src="assets/makkar-pg.vercel.app-simpleqr.png" alt="QR code for the Makkar PG website">
+        <figcaption>Scan to visit our website</figcaption>
+      </figure>
+    </section>
+
+    <footer>Makkar PG · Chandigarh</footer>
+  </main>
+</body>
+</html>
