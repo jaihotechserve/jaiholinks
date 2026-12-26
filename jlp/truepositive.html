@@ -91,6 +91,49 @@
             color: white;
         }
 
+        .resources-trigger { cursor: pointer; font: inherit; }
+
+        .resources-dialog {
+            width: min(620px, calc(100% - 32px));
+            max-height: min(80vh, 720px);
+            padding: 0;
+            border: 1px solid #e2dfd6;
+            border-radius: 18px;
+            color: #292821;
+            background: #f7f6f2;
+            box-shadow: 0 24px 80px #17150f40;
+        }
+
+        .resources-dialog::backdrop { background: #17150fcc; }
+        .resources-dialog-inner { padding: 22px; overflow-y: auto; }
+        .resources-dialog-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
+        .resources-dialog h2 { margin: 0 0 5px; font-size: 22px; }
+        .resources-dialog p { margin: 0; color: #77736b; font-size: 13px; }
+        .resources-close {
+            display: grid; place-items: center; width: 36px; height: 36px; flex: 0 0 auto;
+            border: 1px solid #e2dfd6; border-radius: 50%; background: #fff; color: #292821;
+            cursor: pointer; font-size: 20px;
+        }
+        .resource-card { border: 1px solid #e9e6de; border-radius: 12px; background: #fff; overflow: hidden; }
+        .resource-toggle {
+            display: flex; justify-content: space-between; align-items: center; width: 100%; gap: 12px;
+            padding: 15px; border: 0; background: transparent; color: #292821; text-align: left;
+            font: inherit; font-size: 14px; font-weight: 700; cursor: pointer;
+        }
+        .resource-toggle:hover { color: #9a5834; }
+        .resource-toggle .resource-kind { font-weight: 500; }
+        .resource-files { display: grid; gap: 8px; padding: 0 10px 10px; }
+        .resource-files[hidden] { display: none; }
+        .resource-empty { padding: 4px 5px 7px; color: #77736b; font-size: 13px; }
+        .resource-list { display: grid; gap: 8px; }
+        .resource-item {
+            display: flex; justify-content: space-between; align-items: center; gap: 12px;
+            padding: 12px 14px; border: 1px solid #e9e6de; border-radius: 11px;
+            background: white; color: #292821; text-decoration: none; font-size: 13px;
+        }
+        .resource-item:hover { border-color: #c77a51; }
+        .resource-kind { color: #888277; font-size: 11px; white-space: nowrap; }
+
         .brand-section {
             margin-top: 30px;
         }
@@ -258,6 +301,11 @@
                     YouTube
                 </a>
 
+                <button class="resources-trigger" type="button" data-open-resources aria-haspopup="dialog">
+                    <svg class="icon" aria-hidden="true"><use href="#icon-globe"/></svg>
+                    Resources
+                </button>
+
             </div>
         </header>
 
@@ -317,6 +365,66 @@
         </footer>
 
     </main>
+
+    <dialog class="resources-dialog" id="resources-dialog" aria-labelledby="resources-title">
+        <div class="resources-dialog-inner">
+            <div class="resources-dialog-header">
+                <div>
+                    <h2 id="resources-title">Resources</h2>
+                    <p>Choose a resource to expand its files.</p>
+                </div>
+                <button class="resources-close" type="button" aria-label="Close resources" data-close-resources>&times;</button>
+            </div>
+
+            <div class="resource-list" aria-label="Available resources">
+                <section class="resource-card">
+                    <button class="resource-toggle" type="button" aria-expanded="false" aria-controls="sky-story-files">
+                        <span>Who Owns the Sky?</span><span class="resource-kind"></span>
+                    </button>
+                    <div class="resource-files" id="sky-story-files" hidden>
+                    <a class="resource-item" href="../jlp-assets/true-positive/who-owns-the-sky/11_%E0%A4%8F%E0%A4%AF%E0%A4%B0%E0%A4%B2%E0%A4%BE%E0%A4%87%E0%A4%82%E0%A4%B8_%E0%A4%AC%E0%A4%82%E0%A4%A6_%E0%A4%94%E0%A4%B0_%E0%A4%B8%E0%A4%BF%E0%A4%AE%E0%A4%9F%E0%A4%A4%E0%A4%BE_%E0%A4%86%E0%A4%B8%E0%A4%AE%E0%A4%BE%E0%A4%A8.pdf" target="_blank" rel="noopener noreferrer"><span>11 Airlines Closed and a Shrinking Sky</span><span class="resource-kind">Report · PDF</span></a>
+                    <a class="resource-item" href="../jlp-assets/true-positive/who-owns-the-sky/Rebalancing_Indian_Aviation.pptx"><span>Rebalancing Indian Aviation</span><span class="resource-kind">Presentation · PPTX</span></a>
+                    <a class="resource-item" href="../jlp-assets/true-positive/who-owns-the-sky/%E0%A4%AD%E0%A4%BE%E0%A4%B0%E0%A4%A4%E0%A5%80%E0%A4%AF_%E0%A4%89%E0%A4%A1%E0%A5%8D%E0%A4%A1%E0%A4%AF%E0%A4%A8_%E0%A4%B8%E0%A4%82%E0%A4%95%E0%A4%9F.pptx"><span>भारतीय उड्डयन संकट</span><span class="resource-kind">Presentation · PPTX</span></a>
+                    <a class="resource-item" href="../jlp-assets/true-positive/who-owns-the-sky/Indian%20Domestic%20Aviation%20Market%20Share.png" target="_blank" rel="noopener noreferrer"><span>Indian Domestic Aviation Market Share</span><span class="resource-kind">Image · PNG</span></a>
+                    <a class="resource-item" href="../jlp-assets/true-positive/who-owns-the-sky/%E0%A4%86%E0%A4%B8%E0%A4%AE%E0%A4%BE%E0%A4%A8_%E0%A4%95%E0%A4%BF%E0%A4%B8%E0%A4%95%E0%A4%BE_%E0%A4%B9%E0%Aૈ__%E2%80%94_%E0%A4%AD%E0%A4%BE%E0%A4%B0%E0%A4%A4_%E0%A4%95%E0%A4%BE_%E0%A4%B5%E0%A4%BF%E0%A4%AE%E0%A4%BE%E0%A4%A8%E0%A4%A8_%E0%A4%B8%E0%A4%82%E0%A4%95%E0%A4%9F%2C_%E0%A4%95%E0%A5%89%E0%A4%B0%E0%A5%8D%E0%A4%AA%E0%A5%8B%E0%A4%B0%E0%A5%87%E0%A4%9F_%E0%A4%8F%E0%A4%95%E0%A4%BE%E0%A4%A7%E0%A4%BF%E0%A4%95%E0%A4%BE%E0%A4%B0_.html"><span>आसमान किसका है — भारत का विमानन संकट</span><span class="resource-kind">Article · HTML</span></a>
+                    </div>
+                </section>
+
+                <section class="resource-card">
+                    <button class="resource-toggle" type="button" aria-expanded="false" aria-controls="dark-matter-files">
+                        <span>Dark Matter</span><span class="resource-kind"></span>
+                    </button>
+                    <div class="resource-files" id="dark-matter-files" hidden>
+                        <span class="resource-empty">Files for this resource will appear here.</span>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </dialog>
+
+    <script>
+        const resourcesDialog = document.getElementById('resources-dialog');
+        document.querySelector('[data-open-resources]').addEventListener('click', () => resourcesDialog.showModal());
+        document.querySelector('[data-close-resources]').addEventListener('click', () => resourcesDialog.close());
+        document.querySelectorAll('.resource-toggle').forEach((toggle) => {
+            const files = document.getElementById(toggle.getAttribute('aria-controls'));
+            const countLabel = toggle.lastElementChild;
+            const fileCount = files.querySelectorAll('a').length;
+            const fileLabel = fileCount ? `${fileCount} files` : 'Coming soon';
+            countLabel.textContent = `${fileLabel} +`;
+            toggle.addEventListener('click', () => {
+                const expanded = toggle.getAttribute('aria-expanded') === 'true';
+                toggle.setAttribute('aria-expanded', String(!expanded));
+                files.hidden = expanded;
+                const fileCount = files.querySelectorAll('a').length;
+                const fileLabel = fileCount ? `${fileCount} files` : 'Coming soon';
+                countLabel.textContent = `${fileLabel} ${expanded ? '+' : '−'}`;
+            });
+        });
+        resourcesDialog.addEventListener('click', (event) => {
+            if (event.target === resourcesDialog) resourcesDialog.close();
+        });
+    </script>
 
 </body>
 </html>
