@@ -1,0 +1,1781 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="broadsheet">
+  <title>आसमान किसका है? — भारत का विमानन संकट, कॉर्पोरेट एकाधिकार और सरकारी जवाबदेही</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,500..800;1,400..700&family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Serif+Devanagari:wght@400;600;700;800&family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/scrollama@3.2.0/build/scrollama.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Broadsheet) */
+      --background: #f7f3eb;
+      --surface-container-low: #efe8da;
+      --surface-container: #e6ddcc;
+      --surface-container-high: #ddd2be;
+
+      /* Ink */
+      --on-surface: #1a1817;
+      --on-surface-variant: #4d4845;
+
+      /* Rules */
+      --outline: #33302e;
+      --outline-variant: #cdc3b2;
+
+      /* Accents */
+      --primary: #990f3d;
+      --on-primary: #ffffff;
+      --primary-container: #f4dce2;
+      --on-primary-container: #6b0a2a;
+      --secondary: #0d7680;
+      --tertiary: #0f5499;
+      --error: #b3261e;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #990f3d;
+      --data-2: #0d7680;
+      --data-3: #0f5499;
+      --data-4: #9a6312;
+      --data-context: #bfb5a4;
+
+      /* Fonts (Devanagari-first pairing with Broadsheet typography) */
+      --font-headline: 'Noto Serif Devanagari', 'Bitter', serif;
+      --font-body: 'Noto Serif Devanagari', 'Source Serif 4', serif;
+      --font-label: 'Noto Sans Devanagari', 'Source Sans 3', sans-serif;
+
+      /* Shape */
+      --rounded: 0;
+      --rounded-lg: 0;
+      --rounded-full: 0;
+
+      /* Style effects */
+      --rule-masthead: 3px double var(--on-surface);
+      --rule-ink: 1px solid var(--on-surface);
+      --rule-section: 2px solid var(--outline);
+      --rule-column: 1px solid var(--outline-variant);
+
+      /* Shared tokens */
+      --positive: #0d7680;
+      --warning: #9a6312;
+      --focus: #990f3d;
+
+      /* Narrative Type Scale */
+      --display-size: clamp(2.15rem, 1.3rem + 3.2vw, 3.75rem);
+      --headline-size: clamp(1.55rem, 1.15rem + 1.4vw, 2.25rem);
+      --subhead-size: clamp(1.15rem, 1.02rem + 0.5vw, 1.45rem);
+      --body-size: clamp(1.03rem, 0.98rem + 0.25vw, 1.15rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.14vw, 0.84rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      font-optical-sizing: auto;
+      scroll-behavior: smooth;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      border-radius: var(--rounded);
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .wrap {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 var(--space-lg);
+      overflow-x: clip;
+    }
+    .wrap * { min-width: 0; }
+
+    /* Broadsheet Typography */
+    h1 {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--display-size);
+      line-height: 1.14;
+      margin: 0 0 var(--space-md);
+      color: var(--on-surface);
+    }
+    h2 {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--headline-size);
+      line-height: 1.2;
+      margin: 0 0 var(--space-sm);
+      color: var(--on-surface);
+    }
+    h3 {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      line-height: 1.26;
+      margin: 0 0 var(--space-sm);
+      color: var(--on-surface);
+    }
+    p {
+      margin: 0 0 var(--space-md);
+      max-width: 66ch;
+    }
+    .num {
+      font-family: 'Bitter', var(--font-headline);
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    .latin-caps {
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    /* Treatment 1: Masthead rules (once on opening title block) */
+    .masthead-line {
+      border-bottom: var(--rule-masthead);
+      padding: var(--space-md) 0 var(--space-sm);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm) var(--space-lg);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--on-surface);
+    }
+    .masthead-meta {
+      color: var(--on-surface-variant);
+      font-weight: 600;
+    }
+    .masthead {
+      border-bottom: var(--rule-ink);
+      padding-block: var(--space-xl) var(--space-lg);
+    }
+    .lede {
+      font-size: clamp(1.12rem, 1.05rem + 0.35vw, 1.32rem);
+      line-height: 1.58;
+      color: var(--on-surface-variant);
+      max-width: 60ch;
+      margin-bottom: var(--space-lg);
+    }
+
+    /* Navigation strip inside masthead */
+    .edition-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm) var(--space-md);
+      padding-top: var(--space-md);
+      border-top: var(--rule-column);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+    }
+    .edition-nav a {
+      color: var(--on-surface);
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+      padding: var(--space-xs) 0;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      transition: color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .edition-nav a:hover {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+    }
+    .edition-nav a.is-current {
+      color: var(--primary);
+      border-bottom: 2px solid var(--primary);
+    }
+
+    /* Treatment 3: Column hairlines for Key Figures */
+    .columns {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0;
+      border-bottom: var(--rule-ink);
+      padding-block: var(--space-lg);
+    }
+    .columns > * {
+      border-left: var(--rule-column);
+      padding: var(--space-xs) var(--space-lg);
+      background: transparent;
+    }
+    .columns > :first-child {
+      border-left: 0;
+      padding-left: 0;
+    }
+    .kpi-label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+    .kpi-val {
+      font-family: 'Bitter', var(--font-headline);
+      font-weight: 700;
+      font-size: clamp(1.8rem, 1.3rem + 1.5vw, 2.5rem);
+      line-height: 1.1;
+      color: var(--on-surface);
+      font-variant-numeric: lining-nums tabular-nums;
+      margin-bottom: var(--space-xs);
+    }
+    .kpi-val.is-accent { color: var(--primary); }
+    .kpi-delta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--secondary);
+    }
+    .kpi-delta.is-ink { color: var(--on-surface-variant); }
+
+    /* Treatment 4: Section top rule and claret label */
+    .section-block {
+      padding-block: var(--space-2xl) var(--space-xl);
+    }
+    .section-open {
+      border-top: var(--rule-section);
+      padding-top: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+    .section-label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--primary);
+      margin-bottom: var(--space-xs);
+      display: block;
+    }
+    .section-standfirst {
+      color: var(--on-surface-variant);
+      max-width: 64ch;
+      margin-bottom: 0;
+    }
+
+    /* Treatment 5: Bare teal tags (only on --background) */
+    .tag {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      background: transparent;
+      padding: 0;
+      display: inline-block;
+    }
+    .aside-panel .tag {
+      color: var(--primary);
+    }
+
+    /* Sticky Scrollytelling Section */
+    .scrolly {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: var(--space-xl);
+      align-items: start;
+      border-bottom: var(--rule-ink);
+      padding-bottom: var(--space-xl);
+    }
+    .scrolly-graphic {
+      position: sticky;
+      top: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      margin: 0;
+      padding-block: var(--space-md);
+    }
+    .graphic-frame {
+      border-top: var(--rule-section);
+      border-bottom: var(--rule-ink);
+      padding-block: var(--space-md);
+      background: var(--background);
+    }
+    .graphic-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-sm);
+    }
+    .graphic-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.15rem;
+      margin: 0;
+    }
+    .graphic-sub {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-md);
+    }
+    .scrolly-svg-box {
+      width: 100%;
+      min-height: 360px;
+    }
+    .scrolly-beat-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+      padding-top: var(--space-sm);
+      border-top: var(--rule-column);
+    }
+    .beat-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      border: 1px solid var(--outline-variant);
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .beat-btn:hover {
+      background: var(--surface-container-low);
+    }
+    .beat-btn.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .steps {
+      padding: 16vh 0 24vh;
+    }
+    .step {
+      min-height: 62vh;
+      display: grid;
+      align-content: center;
+    }
+    .step-card {
+      border-top: var(--rule-section);
+      border-bottom: var(--rule-column);
+      padding: var(--space-lg) 0;
+      background: var(--background);
+      opacity: 0.42;
+      transform: translateY(6px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .step.is-active .step-card {
+      opacity: 1;
+      transform: none;
+    }
+    .step-idx {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--primary);
+      margin-bottom: var(--space-xs);
+    }
+
+    /* Buttons & Controls (Broadsheet square) */
+    .control-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: end;
+      margin-bottom: var(--space-lg);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--rule-column);
+    }
+    .btn {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border: 1px solid var(--outline);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover {
+      background: var(--surface-container-high);
+    }
+    .btn.is-active, .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-primary:hover {
+      background: var(--on-primary-container);
+    }
+
+    /* Broadsheet Tables (no vertical lines, no zebra fills) */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin-bottom: var(--space-lg);
+    }
+    table.broadsheet-table {
+      width: 100%;
+      border-collapse: collapse;
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+      font-size: 0.96rem;
+    }
+    table.broadsheet-table th {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-align: left;
+      padding: var(--space-sm) var(--space-md) var(--space-sm) 0;
+      border-bottom: var(--rule-ink);
+    }
+    table.broadsheet-table td {
+      padding: var(--space-sm) var(--space-md) var(--space-sm) 0;
+      border-bottom: var(--rule-column);
+      vertical-align: top;
+    }
+    table.broadsheet-table tr:last-child td {
+      border-bottom: 0;
+    }
+    table.broadsheet-table tr.is-highlighted td {
+      background: var(--primary-container);
+      color: var(--on-surface);
+    }
+    table.broadsheet-table th.is-num,
+    table.broadsheet-table td.is-num {
+      text-align: right;
+      font-family: 'Bitter', var(--font-headline);
+      font-variant-numeric: lining-nums tabular-nums;
+      padding-right: 0;
+      padding-left: var(--space-md);
+      white-space: nowrap;
+    }
+
+    /* Editorial Multi-column Grid (Ruled, not boxed) */
+    .editorial-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.9fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .aside-panel {
+      background: var(--surface-container-low);
+      border-top: var(--rule-section);
+      border-bottom: var(--rule-ink);
+      padding: var(--space-lg);
+    }
+    .aside-panel h3 {
+      margin-top: 0;
+    }
+
+    /* Operational Audit Interactive Panel */
+    .audit-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: var(--space-xl);
+      align-items: start;
+      margin-top: var(--space-md);
+    }
+    .chart-box {
+      width: 100%;
+      min-height: 330px;
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-column);
+      padding-block: var(--space-md);
+    }
+    .source-note {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin-top: var(--space-xs);
+    }
+
+    /* Duopoly Simulator */
+    .sim-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .input-group {
+      margin-bottom: var(--space-lg);
+    }
+    .input-label {
+      display: block;
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--on-surface);
+      margin-bottom: var(--space-xs);
+    }
+    .range-row {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+    }
+    input[type="range"] {
+      flex: 1;
+      accent-color: var(--primary);
+      min-height: 44px;
+      cursor: pointer;
+    }
+    input[type="number"] {
+      width: 88px;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      border: 1px solid var(--outline);
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: 'Bitter', var(--font-headline);
+      font-weight: 700;
+      text-align: right;
+    }
+    input[type="number"]:focus {
+      border-color: var(--primary);
+    }
+
+    /* Pull quote */
+    .pull-quote {
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+      padding: var(--space-lg) 0;
+      margin: var(--space-xl) 0;
+      font-family: var(--font-headline);
+      font-style: italic;
+      font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.6rem);
+      line-height: 1.45;
+      color: var(--on-surface);
+      max-width: 48ch;
+    }
+    .pull-quote cite {
+      display: block;
+      margin-top: var(--space-sm);
+      font-style: normal;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+
+    /* Triad & Documentary Columns */
+    .triad-columns {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0;
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+      margin-block: var(--space-lg);
+    }
+    .triad-col {
+      padding: var(--space-lg);
+      border-left: var(--rule-column);
+    }
+    .triad-col:first-child {
+      border-left: 0;
+      padding-left: 0;
+    }
+    .triad-col:last-child {
+      padding-right: 0;
+    }
+
+    /* Documentary Interactive Run-of-Show */
+    .doc-segments {
+      display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+      gap: var(--space-xl);
+      border-top: var(--rule-ink);
+      padding-top: var(--space-lg);
+    }
+    .seg-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+    .seg-btn {
+      text-align: left;
+      width: 100%;
+      min-height: 52px;
+      padding: var(--space-md) var(--space-sm);
+      background: transparent;
+      border: 0;
+      border-bottom: var(--rule-column);
+      color: var(--on-surface);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-md);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .seg-btn:hover {
+      background: var(--surface-container-low);
+    }
+    .seg-btn.is-active {
+      background: var(--primary-container);
+      border-bottom-color: var(--primary);
+    }
+    .seg-btn-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1rem;
+    }
+    .seg-btn-time {
+      font-family: 'Bitter', var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--primary);
+      white-space: nowrap;
+    }
+
+    /* In-flow reveal */
+    .reveal-on-scroll {
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .reveal-on-scroll.is-visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    footer {
+      border-top: var(--rule-section);
+      padding: var(--space-xl) 0 var(--space-2xl);
+      margin-top: var(--space-xl);
+      font-size: 0.92rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 900px) {
+      .scrolly,
+      .editorial-split,
+      .audit-grid,
+      .sim-grid,
+      .doc-segments {
+        grid-template-columns: 1fr;
+      }
+      .scrolly-graphic {
+        min-height: auto;
+        position: sticky;
+        top: 0;
+        background: var(--background);
+        z-index: 2;
+      }
+      .steps {
+        padding: var(--space-md) 0 var(--space-lg);
+      }
+      .step {
+        min-height: 44vh;
+      }
+      .columns {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        row-gap: var(--space-lg);
+      }
+      .columns > :nth-child(3) {
+        border-left: 0;
+        padding-left: 0;
+      }
+      .triad-columns {
+        grid-template-columns: 1fr;
+      }
+      .triad-col {
+        border-left: 0;
+        border-top: var(--rule-column);
+        padding: var(--space-lg) 0;
+      }
+      .triad-col:first-child {
+        border-top: 0;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .wrap {
+        padding: 0 var(--space-md);
+      }
+      .columns {
+        grid-template-columns: 1fr;
+      }
+      .columns > * {
+        border-left: 0;
+        border-top: var(--rule-column);
+        padding: var(--space-md) 0;
+      }
+      .columns > :first-child {
+        border-top: 0;
+        padding-top: 0;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal-on-scroll {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <!-- MASTHEAD -->
+    <header class="masthead">
+      <div class="masthead-line">
+        <span>ट्रू पॉज़िटिव · खोजी डेटा दस्तावेज़</span>
+        <span class="masthead-meta">भारत का नागरिक उड्डयन संकट · 25 दिसंबर 2026</span>
+      </div>
+
+      <div style="padding-top: var(--space-lg);">
+        <span class="tag">विशेष पड़ताल · नागरिक उड्डयन, बाज़ार शक्ति और जवाबदेही</span>
+        <h1>आसमान किसका है?</h1>
+        <p class="lede">
+          पिछले एक दशक में 11 एयरलाइंस के बंद होने और दिसंबर 2026 में स्पाइसजेट के थमने के बाद भारत का घरेलू आकाश केवल दो कॉर्पोरेट समूहों के पास सिमट गया है। संसद के अभिलेख, DGCA के मासिक यातायात आंकड़े और नियामक नोटिस इस संकट की पूरी तस्वीर उजागर करते हैं।
+        </p>
+      </div>
+
+      <nav class="edition-nav" aria-label="अध्याय अनुक्रमणिका">
+        <a href="#chapter-duopoly" class="is-current">1. 2026 का द्वयाधिकार</a>
+        <a href="#chapter-graveyard">2. 11 बंद एयरलाइंस का लेखा-जोखा</a>
+        <a href="#chapter-audit">3. संचालन व यात्री संकट</a>
+        <a href="#chapter-simulator">4. बाज़ार सांद्रता मॉडल</a>
+        <a href="#chapter-accountability">5. नियामक जवाबदेही व डॉक्यूमेंट्री</a>
+      </nav>
+    </header>
+
+    <!-- HEADLINE KEY FIGURES -->
+    <section aria-label="प्रमुख आंकड़े">
+      <div class="columns">
+        <div>
+          <div class="kpi-label">10 वर्षों में बंद एयरलाइंस</div>
+          <div class="kpi-val is-accent num">11</div>
+          <div class="kpi-delta">लोकसभा में मंत्रालय का उत्तर (दिसंबर 2026)</div>
+        </div>
+        <div>
+          <div class="kpi-label">शीर्ष दो समूहों की हिस्सेदारी</div>
+          <div class="kpi-val num">90.5%</div>
+          <div class="kpi-delta">इंडिगो 64.9% + एयर इंडिया समूह 25.6%</div>
+        </div>
+        <div>
+          <div class="kpi-label">2026 में यात्री वृद्धि (जन–अक्टू)</div>
+          <div class="kpi-val num">-1.27%</div>
+          <div class="kpi-delta is-ink">1356.48 लाख यात्री (2025: 1373.97 लाख)</div>
+        </div>
+        <div>
+          <div class="kpi-label">स्पाइसजेट की उड़ान रद्द दर</div>
+          <div class="kpi-val is-accent num">18.00%</div>
+          <div class="kpi-delta is-ink">अक्टूबर 2026; 3 दिसंबर को संचालन निलंबित</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 1: STICKY SCROLLYTELLING -->
+    <section id="chapter-duopoly" class="section-block">
+      <div class="section-open">
+        <span class="section-label">अध्याय 01 · जनवरी से अक्टूबर 2026 का घटनाक्रम</span>
+        <h2>एक दशक की अस्थिरता के बाद दो दिग्गजों के हाथों में 90.7% बाज़ार</h2>
+        <p class="section-standfirst">
+          नीचे स्क्रॉल करें या चरण चुनें: देखें कि किस तरह 2026 के दस महीनों में यात्री संख्या घटी, स्पाइसजेट सिमटती चली गई और इंडिगो व टाटा समर्थित एयर इंडिया समूह ने लगभग पूरे घरेलू नेटवर्क पर कब्ज़ा जमा लिया।
+        </p>
+      </div>
+
+      <div class="scrolly">
+        <figure class="scrolly-graphic">
+          <div class="graphic-frame">
+            <div class="graphic-head">
+              <h3 class="graphic-title" id="scrollyChartTitle">घरेलू बाज़ार हिस्सेदारी व मासिक यात्री दबाव (2026)</h3>
+              <span class="tag" id="scrollyPhaseTag">चरण 1 / 5</span>
+            </div>
+            <p class="graphic-sub" id="scrollyChartSub">
+              जनवरी–अक्टूबर 2026: कुल 1356.48 लाख घरेलू यात्री — पिछले वर्ष की तुलना में -1.27% की गिरावट
+            </p>
+            <div class="scrolly-svg-box" id="scrollySvgHost" aria-live="polite"></div>
+            <div class="scrolly-beat-nav" role="group" aria-label="कहानी के चरण चुनें">
+              <button type="button" class="beat-btn is-active" onclick="jumpScrolly(0)">1. मांग में गिरावट</button>
+              <button type="button" class="beat-btn" onclick="jumpScrolly(1)">2. इंडिगो 64.9%</button>
+              <button type="button" class="beat-btn" onclick="jumpScrolly(2)">3. एयर इंडिया विलय</button>
+              <button type="button" class="beat-btn" onclick="jumpScrolly(3)">4. स्पाइसजेट का पतन</button>
+              <button type="button" class="beat-btn" onclick="jumpScrolly(4)">5. छोटे खिलाड़ी व नया प्रवेश</button>
+            </div>
+            <div class="source-note">स्रोत: DGCA मासिक घरेलू यातायात रिपोर्ट (अक्टूबर 2026) एवं नागरिक उड्डयन मंत्रालय, लोकसभा उत्तर (24 दिसंबर 2026)।</div>
+          </div>
+        </figure>
+
+        <div class="steps" id="steps"></div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 2: THE 11 SHUTDOWNS ARCHIVE -->
+    <section id="chapter-graveyard" class="section-block reveal-on-scroll">
+      <div class="section-open">
+        <span class="section-label">अध्याय 02 · संसदीय अभिलेख (2016–2026)</span>
+        <h2>10 साल में 11 एयरलाइंस बंद: पट्टाधारकों की विमान वापसी सबसे बड़ा कारण</h2>
+        <p class="section-standfirst">
+          24 दिसंबर 2026 को लोकसभा में एक लिखित प्रश्न के उत्तर में नागरिक उड्डयन राज्य मंत्री मुरलीधर मोहोल ने पिछले दशक में बंद हुई 11 एयरलाइंस की सूची और उनके बंद होने के आधिकारिक कारण सामने रखे। इनमें से सात कंपनियों के ठप होने की सीधी वजह विमान लीज़र (पट्टाधारकों) द्वारा विमान वापस लेना या विमान शेष न रहना थी।
+        </p>
+      </div>
+
+      <div class="control-bar" role="group" aria-label="बंद एयरलाइंस को कारण के अनुसार फ़िल्टर करें">
+        <button type="button" class="btn is-active" data-filter="all" onclick="filterShutdowns('all', this)">सभी 11 बंद एयरलाइंस</button>
+        <button type="button" class="btn" data-filter="lessor" onclick="filterShutdowns('lessor', this)">लीज़र द्वारा विमान वापसी (7)</button>
+        <button type="button" class="btn" data-filter="insolvency" onclick="filterShutdowns('insolvency', this)">दिवालिया प्रक्रिया / वित्तीय संकट (3)</button>
+        <button type="button" class="btn" data-filter="aoc" onclick="filterShutdowns('aoc', this)">AOC / बेड़े की शर्त विफल (1)</button>
+      </div>
+
+      <div class="editorial-split">
+        <div class="table-wrap">
+          <table class="broadsheet-table" id="shutdownsTable">
+            <thead>
+              <tr>
+                <th>एयरलाइन</th>
+                <th>बंद होने का प्रमुख कारण (संसदीय उत्तर)</th>
+                <th>श्रेणी</th>
+              </tr>
+            </thead>
+            <tbody id="shutdownsTbody"></tbody>
+          </table>
+          <div class="source-note" id="shutdownCountNote">कुल 11 एयरलाइंस प्रदर्शित हैं।</div>
+        </div>
+
+        <aside class="aside-panel">
+          <span class="section-label">2024–2026 का हालिया घटनाक्रम</span>
+          <h3>विलय, स्पाइसजेट पर ब्रेक और सरकार का हाथ खींचना</h3>
+          <p>
+            11 बंद एयरलाइंस के अलावा बाज़ार की संरचना तीन बड़े बदलावों से और सिमटी: <strong>एयरएशिया इंडिया (AIX कनेक्ट)</strong> का एयर इंडिया एक्सप्रेस में विलय हुआ और <strong>विस्तारा (टाटा SIA एयरलाइंस)</strong> को एयर इंडिया में मिला दिया गया।
+          </p>
+          <p>
+            वहीं <strong>स्पाइसजेट</strong> ने वित्तीय संकट के कारण <strong>3 दिसंबर 2026</strong> से अपना संचालन निलंबित कर दिया और कुछ ही हफ्तों में अपने सभी छह बोइंग विमानों के खोने के कगार पर है।
+          </p>
+          <p style="margin-bottom: 0;">
+            कर्मचारियों के बकाया वेतन पर मंत्रालय ने संसद में स्पष्ट किया कि यह नियोक्ता और कर्मचारी के बीच के अनुबंध व श्रम कानूनों का विषय है, और मंत्रालय एयरलाइंस के दैनिक वाणिज्यिक निर्णयों में हस्तक्षेप नहीं करता।
+          </p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- CHAPTER 3: OPERATIONAL AUDIT (OCT 2026) -->
+    <section id="chapter-audit" class="section-block reveal-on-scroll">
+      <div class="section-open">
+        <span class="section-label">अध्याय 03 · DGCA अक्टूबर 2026 संचालन ऑडिट</span>
+        <h2>संकट का असली बोझ यात्रियों पर: 69% देरी 'रिएक्शनरी', 21.8% शिकायतें रिफंड की</h2>
+        <p class="section-standfirst">
+          जब कोई एयरलाइन वित्तीय दबाव में आती है, तो उसके आंकड़े महीनों पहले चेतावनी देने लगते हैं। नीचे दिए गए चार संकेतकों के बीच स्विच करें या किसी एयरलाइन के नाम पर क्लिक करके उसकी तुलनात्मक स्थिति देखें।
+        </p>
+      </div>
+
+      <div class="control-bar" role="group" aria-label="परिचालन संकेतक चुनें">
+        <button type="button" class="btn is-active" onclick="setAuditMetric('cancellations', this)">उड़ान रद्दीकरण दर (%)</button>
+        <button type="button" class="btn" onclick="setAuditMetric('otp', this)">समय पर प्रदर्शन — OTP (%)</button>
+        <button type="button" class="btn" onclick="setAuditMetric('delays2h', this)">2 घंटे से अधिक देरी (%)</button>
+        <button type="button" class="btn" onclick="setAuditMetric('complaints', this)">शिकायतें (प्रति 10,000 यात्री)</button>
+      </div>
+
+      <div class="audit-grid">
+        <div>
+          <h3 id="auditChartHeading">अक्टूबर 2026: एयरलाइन के अनुसार उड़ान रद्द होने की दर (%)</h3>
+          <p class="section-standfirst" id="auditChartStandfirst" style="margin-bottom: var(--space-sm);">
+            राष्ट्रीय औसत 0.84% रहा, लेकिन वित्तीय तनाव से जूझ रही स्पाइसजेट की 18.00% उड़ानें रद्द हुईं।
+          </p>
+          <div class="chart-box" id="auditBarHost"></div>
+          <div class="source-note" id="auditSourceNote">
+            रद्दीकरण के मुख्य कारण: तकनीकी (30.9%), विविध (26.2%), मौसम (23.8%), परिचालन (14.2%), वाणिज्यिक (4.8%)।
+          </div>
+        </div>
+
+        <div>
+          <h3>एयरलाइन वार RDG और कारण विभाजन</h3>
+          <p class="section-standfirst" style="margin-bottom: var(--space-sm);">
+            रूट डिस्पर्सल गाइडलाइंस (RDG) के तहत दूरदराज़ व क्षेत्रीय मार्गों (Cat II: 10%, Cat IIA: 1%, Cat III: 35%) पर न्यूनतम क्षमता तैनात करना अनिवार्य है।
+          </p>
+          <div class="table-wrap">
+            <table class="broadsheet-table">
+              <thead>
+                <tr>
+                  <th>एयरलाइन</th>
+                  <th class="is-num">Cat III (मानक ≥35%)</th>
+                  <th class="is-num">Cat IIA (मानक ≥1%)</th>
+                  <th class="is-num">Cat II (मानक ≥10%)</th>
+                </tr>
+              </thead>
+              <tbody id="rdgTbody"></tbody>
+            </table>
+          </div>
+          <div class="aside-panel" style="padding: var(--space-md);">
+            <span class="section-label">अक्टूबर 2026 यात्री शिकायत प्रभाग (कुल 2,709)</span>
+            <p style="margin-bottom: var(--space-xs);">
+              प्रति 10,000 यात्रियों पर औसत शिकायत दर <strong>2.04</strong> रही (99.7% का निपटारा)। शिकायतों में सर्वाधिक हिस्सेदारी <strong>उड़ान समस्या (27.5%)</strong>, <strong>बैगेज (21.9%)</strong> और <strong>रिफंड (21.8%)</strong> की रही, जबकि ग्राहक सेवा (6.1%) और स्टाफ व्यवहार (1.2%) कम रहे।
+            </p>
+            <p style="margin-bottom: 0; font-size: 0.92rem; color: var(--on-surface-variant);">
+              दस प्रमुख हवाई अड्डों में चेन्नई (96.2%) और अहमदाबाद (91.5%) का OTP सर्वश्रेष्ठ रहा, जबकि मुंबई (74.1%) सबसे निचले स्तर पर रहा।
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 4: INTERACTIVE DUOPOLY & HHI SIMULATOR -->
+    <section id="chapter-simulator" class="section-block reveal-on-scroll">
+      <div class="section-open">
+        <span class="section-label">अध्याय 04 · प्रतिस्पर्धा और बाज़ार एकाग्रता का गणित</span>
+        <h2>क्या एक नई एयरलाइन द्वयाधिकार को तोड़ सकती है? (HHI सिम्युलेटर)</h2>
+        <p class="section-standfirst">
+          अक्टूबर 2026 की DGCA हिस्सेदारी (इंडिगो 66.2%, एयर इंडिया समूह 24.5%, अकासा 6.7%, स्पाइसजेट 1.0%, क्षेत्रीय 1.5%) के आधार पर भारत के घरेलू बाज़ार का हरफिंडाल–हिर्शमैन सूचकांक (HHI) लगभग <strong>5,028</strong> है — जो अत्यधिक संकेंद्रित बाज़ार (2,500 से ऊपर) की श्रेणी से भी दोगुना है। नीचे के नियंत्रकों से देखें कि स्पाइसजेट के रुकने या किसी नए खिलाड़ी (जैसे रिपोर्टों में चर्चित नए कॉर्पोरेट प्रवेश) के आने से एकाग्रता सूचकांक कैसे बदलता है।
+        </p>
+      </div>
+
+      <div class="sim-grid">
+        <div class="aside-panel">
+          <h3>बाज़ार परिदृश्य नियंत्रक</h3>
+          <div class="control-bar" style="border-bottom: var(--rule-column); margin-bottom: var(--space-md); padding-bottom: var(--space-md);">
+            <button type="button" class="btn is-active" onclick="applySimPreset('oct2026', this)">अक्टूबर 2026 (वास्तविक)</button>
+            <button type="button" class="btn" onclick="applySimPreset('postSpice', this)">स्पाइसजेट बंद (दिसंबर 2026)</button>
+            <button type="button" class="btn" onclick="applySimPreset('newEntrant', this)">नया प्रवेशक (10% हिस्सेदारी)</button>
+          </div>
+
+          <div class="input-group">
+            <label class="input-label" for="slider-entrant">नए प्रवेशक या चौथे बड़े खिलाड़ी की हिस्सेदारी (%)</label>
+            <div class="range-row">
+              <input type="range" id="slider-entrant" min="0" max="25" step="0.5" value="0" oninput="syncEntrantFromSlider(this.value)">
+              <input type="number" id="input-entrant" min="0" max="25" step="0.5" value="0" oninput="syncEntrantFromNumber(this.value)">
+            </div>
+          </div>
+
+          <div class="input-group" style="margin-bottom: var(--space-sm);">
+            <label class="input-label" for="slider-indigo-shift">यदि नया प्रवेशक या खाली स्लॉट मुख्य रूप से इंडिगो बनाम एयर इंडिया से आएं (इंडिगो पर प्रभाव % अनुपात)</label>
+            <div class="range-row">
+              <input type="range" id="slider-indigo-shift" min="20" max="80" step="5" value="65" oninput="syncShiftFromSlider(this.value)">
+              <input type="number" id="input-indigo-shift" min="20" max="80" step="5" value="65" oninput="syncShiftFromNumber(this.value)">
+            </div>
+          </div>
+
+          <div class="input-group" style="margin-bottom: 0;">
+            <label class="input-label" for="toggle-spicejet">स्पाइसजेट की अक्टूबर 2026 (1.0%) हिस्सेदारी की स्थिति</label>
+            <button type="button" class="btn" id="toggle-spicejet" onclick="toggleSpicejetInSim()">स्पाइसजेट सक्रिय (1.0%) — निलंबित करने के लिए क्लिक करें</button>
+          </div>
+        </div>
+
+        <div>
+          <div class="columns" style="padding-top: 0; grid-template-columns: repeat(3, minmax(0, 1fr));">
+            <div>
+              <div class="kpi-label">HHI बाज़ार सूचकांक</div>
+              <div class="kpi-val is-accent num" id="simHhiVal">5,028</div>
+              <div class="kpi-delta is-ink" id="simHhiGrade">अत्यधिक एकाग्र (2,500 से बहुत ऊपर)</div>
+            </div>
+            <div>
+              <div class="kpi-label">शीर्ष-2 संयुक्त हिस्सा (CR2)</div>
+              <div class="kpi-val num" id="simCr2Val">90.7%</div>
+              <div class="kpi-delta" id="simCr2Delta">अक्टूबर 2026 आधार: 90.7%</div>
+            </div>
+            <div>
+              <div class="kpi-label">अन्य सभी (अकासा + क्षेत्रीय + नया)</div>
+              <div class="kpi-val num" id="simOthersVal">9.3%</div>
+              <div class="kpi-delta is-ink" id="simOthersSub">प्रतिस्पर्धी संतुलन</div>
+            </div>
+          </div>
+
+          <div class="chart-box" id="simChartHost" style="min-height: 240px;"></div>
+          <p class="source-note">
+            नोट: यह केवल अक्टूबर 2026 के DGCA आंकड़ों पर आधारित एक गणितीय सांद्रता मॉडल (HHI = प्रत्येक एयरलाइन की प्रतिशत हिस्सेदारी के वर्ग का योग) है।
+          </p>
+        </div>
+      </div>
+
+      <blockquote class="pull-quote">
+        “जब एक देश के 90.5 प्रतिशत हवाई यात्री केवल दो कॉर्पोरेट समूहों पर निर्भर हों और 10 साल में 11 एयरलाइंस बंद हो चुकी हों, तो सवाल केवल मुनाफ़े का नहीं — बल्कि सार्वजनिक जवाबदेही और नियम बनाने की प्रक्रिया का होता है।”
+        <cite>— ट्रू पॉज़िटिव · खोजी वृत्तचित्र अवधारणा नोट</cite>
+      </blockquote>
+    </section>
+
+    <!-- CHAPTER 5: ACCOUNTABILITY TRIAD & DOCUMENTARY ROADMAP -->
+    <section id="chapter-accountability" class="section-block reveal-on-scroll">
+      <div class="section-open">
+        <span class="section-label">अध्याय 05 · संस्थागत जवाबदेही और डॉक्यूमेंट्री की संरचना</span>
+        <h2>DGCA, CCI और SEBI: तीन नियामकों के बीच छूटते सवाल</h2>
+        <p class="section-standfirst">
+          विमानन संकट केवल परिचालन विफलता नहीं है; यह सुरक्षा निगरानी, प्रतिस्पर्धा कानून और पूंजी बाज़ार प्रकटीकरण — इन तीनों के चौराहे पर खड़ा है। वहीं दूसरी ओर मीडिया रिपोर्टों में अडानी एंटरप्राइजेज के संभावित प्रवेश और सरकार द्वारा नए खिलाड़ियों के लिए पायलट व बेड़े के नियमों में ढील पर विचार की चर्चा भी तेज़ है।
+        </p>
+      </div>
+
+      <div class="triad-columns">
+        <div class="triad-col">
+          <span class="tag">सुरक्षा एवं परिचालन नियामक</span>
+          <h3>DGCA और मंत्रालय</h3>
+          <p>
+            DGCA वित्तीय तनाव दिखाने वाली एयरलाइंस की 'एन्हैंस्ड सर्विलांस' और सुरक्षा ऑडिट करता है तथा CAR Section 3 Series M Part IV के तहत देरी, रद्दीकरण और बोर्डिंग अस्वीकृति के मासिक आंकड़े जुटाता है।
+          </p>
+          <p style="margin-bottom: 0; color: var(--on-surface-variant); font-size: 0.94rem;">
+            <strong>मुख्य प्रश्न:</strong> जब स्पाइसजेट की रद्द दर 18% और RDG Cat-III अनुपालन 13.7% पर गिर चुका था, तब भी यात्रियों के रिफंड और कर्मचारियों के बकाए को अनुबंध पर क्यों छोड़ा गया?
+          </p>
+        </div>
+
+        <div class="triad-col">
+          <span class="tag">प्रतिस्पर्धा नियामक</span>
+          <h3>भारतीय प्रतिस्पर्धा आयोग (CCI)</h3>
+          <p>
+            CCI का दायित्व प्रभुत्व के दुरुपयोग और संयोजनों (विलय) को नियंत्रित करना है। अगस्त 2026 में आयोग ने <em>प्रकरण संख्या 44/2025 (कार्तिकेय रावल बनाम इंटरग्लोब एविएशन लिमिटेड)</em> में इंडिगो की मूल कंपनी की 'कमिटमेंट एप्लीकेशन' पर जन-टिप्पणियां आमंत्रित कीं।
+          </p>
+          <p style="margin-bottom: 0; color: var(--on-surface-variant); font-size: 0.94rem;">
+            <strong>मुख्य प्रश्न:</strong> 65% से अधिक बाज़ार हिस्सेदारी और विलयों के बाद क्या वर्तमान प्रतिस्पर्धा ढांचा किरायों और स्लॉट आवंटन पर प्रभावी अंकुश लगा पा रहा है?
+          </p>
+        </div>
+
+        <div class="triad-col">
+          <span class="tag">पूंजी बाज़ार नियामक</span>
+          <h3>SEBI और कॉर्पोरेट शासन</h3>
+          <p>
+            सूचीबद्ध विमानन कंपनियों के निवेशकों की सुरक्षा और अप्रकाशित मूल्य-संवेदनशील सूचना (UPSI) पर समयबद्ध प्रकटीकरण SEBI के अंतर्गत आता है। दिसंबर 2026 में SEBI ने UPSI के लिए स्वचालित ट्रेडिंग विंडो बंद करने का परामर्श पत्र जारी किया तथा BSE ने नए प्रवेश की खबरों पर अडानी एंटरप्राइजेज से स्पष्टीकरण मांगा।
+          </p>
+          <p style="margin-bottom: 0; color: var(--on-surface-variant); font-size: 0.94rem;">
+            <strong>मुख्य प्रश्न:</strong> दिवालिया होने या उड़ान निलंबन से पहले खुदरा निवेशकों व देनदारों को वित्तीय संकट की पूर्व-चेतावनी कितनी पारदर्शिता से मिली?
+          </p>
+        </div>
+      </div>
+
+      <div style="margin-top: var(--space-xl);">
+        <span class="section-label">प्रोडक्शन रोडमैप · “ट्रू पॉज़िटिव: आसमान किसका है?” (30–40 मिनट)</span>
+        <h3>खोजी डॉक्यूमेंट्री / पॉडकास्ट के चार अध्याय</h3>
+        <p class="section-standfirst" style="margin-bottom: var(--space-md);">
+          साक्षात्कार, अभिलेखीय फुटेज, डेटा विज़ुअलाइज़ेशन और खोजी रिपोर्टिंग के साथ प्रस्तावित 36-मिनट की संरचना का कोई एक भाग चुनें:
+        </p>
+
+        <div class="doc-segments">
+          <div class="seg-list" role="tablist" aria-label="डॉक्यूमेंट्री के खंड">
+            <button type="button" class="seg-btn is-active" onclick="selectDocSegment(0, this)">
+              <span class="seg-btn-title">खंड 1: खामोश रनवे और 11 कब्रें</span>
+              <span class="seg-btn-time num">00:00 – 09:00</span>
+            </button>
+            <button type="button" class="seg-btn" onclick="selectDocSegment(1, this)">
+              <span class="seg-btn-title">खंड 2: 90.5% का द्वयाधिकार</span>
+              <span class="seg-btn-time num">09:00 – 19:00</span>
+            </button>
+            <button type="button" class="seg-btn" onclick="selectDocSegment(2, this)">
+              <span class="seg-btn-title">खंड 3: यात्री और कर्मचारी की कीमत</span>
+              <span class="seg-btn-time num">19:00 – 28:00</span>
+            </button>
+            <button type="button" class="seg-btn" onclick="selectDocSegment(3, this)">
+              <span class="seg-btn-title">खंड 4: नियामक, नए नियम और कॉर्पोरेट सत्ता</span>
+              <span class="seg-btn-time num">28:00 – 36:00</span>
+            </button>
+          </div>
+
+          <div class="aside-panel" id="docSegmentDetail" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="editorial-split">
+        <div>
+          <strong style="color: var(--on-surface);">स्रोत एवं कार्यप्रणाली</strong>
+          <p style="margin-top: var(--space-xs); margin-bottom: 0;">
+            यह संवादात्मक खोजी दस्तावेज़ पूरी तरह उपलब्ध प्राथमिक अभिलेखों पर आधारित है: (1) नागरिक उड्डयन राज्य मंत्री मुरलीधर मोहोल द्वारा लोकसभा में दिया गया लिखित उत्तर व प्रेस ट्रस्ट ऑफ इंडिया / बिज़नेस स्टैंडर्ड की 24–25 दिसंबर 2026 की रिपोर्ट; (2) नागरिक उड्डयन महानिदेशालय (DGCA) की अक्टूबर 2026 की मासिक घरेलू यातायात रिपोर्ट; (3) भारतीय प्रतिस्पर्धा आयोग (CCI) का जन-नोटिस (प्रकरण संख्या 44/2025); (4) भारतीय प्रतिभूति और विनिमय बोर्ड (SEBI) की दिसंबर 2026 की विनियामक अद्यतन सामग्री; तथा (5) "TRUE POSITIVE: Who Owns the Sky?" डॉक्यूमेंट्री प्रारूप नोट।
+          </p>
+        </div>
+        <div>
+          <strong style="color: var(--on-surface);">गणना टिप्पणी</strong>
+          <p style="margin-top: var(--space-xs); margin-bottom: 0;">
+            कुल जन–अक्टूबर 2026 बाज़ार हिस्सेदारी DGCA तालिका से ली गई है (इंडिगो 64.9%, एयर इंडिया समूह 25.6%, कुल 90.5%)। HHI सांद्रता सिम्युलेटर अक्टूबर 2026 के मासिक डेटा (इंडिगो 66.2%, एयर इंडिया समूह 24.5%, अकासा 6.7%, स्पाइसजेट 1.0%, स्टार एयर 0.6%, फ्लाई91 0.6%, अलायंस एयर 0.3%, इंडियावन 0.01%) का उपयोग करता है।
+          </p>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    // ── DATA: Scrollytelling Beats ───────────────────────────────────────────
+    const SCROLLY_STEPS = [
+      {
+        title: `1. मांग में गिरावट: 2026 में -1.27% की सालाना सुस्ती`,
+        body: `DGCA के अक्टूबर 2026 के आंकड़ों के अनुसार, जनवरी से अक्टूबर 2026 के बीच घरेलू एयरलाइंस ने 1356.48 लाख यात्रियों को सफर कराया, जबकि 2025 की इसी अवधि में यह संख्या 1373.97 लाख थी। अक्टूबर में मासिक स्तर पर भी -5.22% (140.28 लाख से 132.96 लाख) की गिरावट दर्ज की गई।`,
+        chartTitle: `घरेलू यात्री यातायात में सुस्ती (2025 बनाम 2026)`,
+        chartSub: `जनवरी–अक्टूबर कुल: 1356.48 लाख (-1.27% YoY) · अक्टूबर तुलना: 132.96 लाख (-5.22% MoM)`
+      },
+      {
+        title: `2. इंडिगो: दो-तिहाई आसमान पर अकेला नियंत्रण`,
+        body: `पूरे 10 महीनों में इंडिगो ने 880.87 लाख यात्रियों के साथ 64.9% हिस्सेदारी अपने पास रखी। जनवरी में 63.6% से शुरू होकर जुलाई में यह हिस्सेदारी 67.4% के शिखर पर पहुँच गई और अक्टूबर 2026 में 66.2% (88.05 लाख यात्री) रही।`,
+        chartTitle: `इंडिगो का मासिक प्रभुत्व (जनवरी–अक्टूबर 2026)`,
+        chartSub: `जनवरी 63.6% से जुलाई 67.4% तक — औसत 64.9% बाज़ार हिस्सेदारी`
+      },
+      {
+        title: `3. विलय के बाद एयर इंडिया समूह: दूसरा विशाल ध्रुव`,
+        body: `एयरएशिया इंडिया (AIX कनेक्ट) के एयर इंडिया एक्सप्रेस में और विस्तारा के एयर इंडिया में विलय के बाद एयर इंडिया समूह ने जनवरी–अक्टूबर में 347.02 लाख यात्री (25.6% हिस्सा) संभाले। अक्टूबर में इंडिगो (66.2%) और एयर इंडिया समूह (24.5%) की संयुक्त हिस्सेदारी 90.7% हो गई।`,
+        chartTitle: `द्वयाधिकार रेखा: इंडिगो + एयर इंडिया समूह = 90.5%`,
+        chartSub: `जनवरी–अक्टूबर कुल में केवल दो कॉर्पोरेट समूहों के पास 90.5% घरेलू यात्री`
+      },
+      {
+        title: `4. स्पाइसजेट का पतन और 3 दिसंबर 2026 का निलंबन`,
+        body: `स्पाइसजेट की बाज़ार हिस्सेदारी जनवरी 2026 के 3.9% (5.92 लाख यात्री) से लुढ़ककर सितंबर में 0.6% (0.73 लाख) और अक्टूबर में 1.0% (1.39 लाख) रह गई। आखिरकार 3 दिसंबर 2026 से कंपनी ने वित्तीय संकट के कारण संचालन निलंबित कर दिया।`,
+        chartTitle: `स्पाइसजेट का क्रमिक क्षरण (3.9% से 0.6%–1.0%)`,
+        chartSub: `3 दिसंबर 2026 को संचालन ठप होने से पहले 10 महीनों में लगातार गिरता ग्राफ`
+      },
+      {
+        title: `5. छोटे खिलाड़ियों की सीमा और नए कॉर्पोरेट नियम`,
+        body: `बाकी बाज़ार में अकासा एयर (5.6%; अक्टूबर में 6.7% और 8.93 लाख यात्री) एकमात्र उभरता विकल्प रही, जबकि स्टार एयर (0.6%), अलायंस एयर (0.4%), फ्लाई91 (0.4%) और इंडियावन (0.01%) बेहद सीमित रहे। इसी बीच अडानी समूह की संभावित एंट्री की खबरों के बीच सरकार नए खिलाड़ियों के लिए पायलट व फ्लीट नियम आसान करने पर विचार कर रही है।`,
+        chartTitle: `शीर्ष-2 के बाहर का पूरा बाज़ार: अक्टूबर 2026 में मात्र 9.3%`,
+        chartSub: `अकासा एयर (6.7%) सहित शेष सभी छोटे ऑपरेटर एकल अंक में सिमटे`
+      }
+    ];
+
+    const MONTHS = [`जन`, `फर`, `मार्च`, `अप्रैल`, `मई`, `जून`, `जुल`, `अग`, `सित`, `अक्टू`];
+    const INDIGO_M = [63.6, 63.1, 63.3, 65.0, 64.9, 66.3, 67.4, 65.0, 65.4, 66.2];
+    const AI_M     = [26.5, 27.0, 26.2, 24.7, 25.6, 23.9, 24.0, 26.7, 26.8, 24.5];
+    const AKASA_M  = [4.8, 4.9, 5.4, 5.8, 5.8, 6.4, 5.5, 5.5, 5.6, 6.7];
+    const SPICE_M  = [3.9, 3.9, 3.8, 3.4, 2.5, 1.9, 1.6, 1.2, 0.6, 1.0];
+
+    let activeScrollyBeat = 0;
+
+    function buildGraphic() {
+      const host = document.getElementById(`scrollySvgHost`);
+      if (!host) return;
+      host.innerHTML = `<svg id="scrollySvg" viewBox="0 0 640 360" width="100%" height="360" role="img" aria-label="2026 घरेलू विमानन बाज़ार हिस्सेदारी चार्ट"></svg>`;
+    }
+
+    function renderGraphic(i) {
+      activeScrollyBeat = i;
+      const step = SCROLLY_STEPS[i];
+      const titleEl = document.getElementById(`scrollyChartTitle`);
+      const subEl = document.getElementById(`scrollyChartSub`);
+      const tagEl = document.getElementById(`scrollyPhaseTag`);
+      if (titleEl && step) titleEl.textContent = step.chartTitle;
+      if (subEl && step) subEl.textContent = step.chartSub;
+      if (tagEl) tagEl.textContent = `चरण ${i + 1} / ${SCROLLY_STEPS.length}`;
+
+      document.querySelectorAll(`.beat-btn`).forEach((btn, idx) => {
+        btn.classList.toggle(`is-active`, idx === i);
+      });
+
+      const svg = document.getElementById(`scrollySvg`);
+      if (!svg) return;
+
+      const W = 640, H = 360;
+      const padL = 48, padR = 24, padT = 28, padB = 42;
+      const plotW = W - padL - padR;
+      const plotH = H - padT - padB;
+
+      let out = ``;
+
+      // Gridlines & Y axis
+      if (i === 0) {
+        // Beat 0: YoY & MoM Comparison Bar Chart (1373.97 vs 1356.48; 140.28 vs 132.96)
+        const bars = [
+          { label: `जन–अक्टू 2025`, val: 1373.97, max: 1600, col: `var(--data-context)`, group: `सालाना तुलना (-1.27%)` },
+          { label: `जन–अक्टू 2026`, val: 1356.48, max: 1600, col: `var(--data-1)`, group: `` },
+          { label: `पिछला आधार (मासिक)`, val: 140.28, max: 200, col: `var(--data-context)`, group: `मासिक तुलना (-5.22%)` },
+          { label: `अक्टूबर 2026`, val: 132.96, max: 200, col: `var(--data-2)`, group: `` }
+        ];
+        // Baseline
+        out += `<line x1="${padL}" y1="${padT + plotH}" x2="${W - padR}" y2="${padT + plotH}" stroke="var(--on-surface)" stroke-width="1"/>`;
+        out += `<line x1="${padL + plotW / 2}" y1="${padT}" x2="${padL + plotW / 2}" y2="${padT + plotH + 22}" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="4 4"/>`;
+
+        bars.forEach((b, idx) => {
+          const slotW = plotW / 4;
+          const bw = 64;
+          const x = padL + idx * slotW + (slotW - bw) / 2;
+          const bh = (b.val / b.max) * (plotH - 36);
+          const y = padT + plotH - bh;
+          out += `<rect x="${x}" y="${y}" width="${bw}" height="${bh}" fill="${b.col}"/>`;
+          out += `<text x="${x + bw / 2}" y="${y - 8}" text-anchor="middle" fill="var(--on-surface)" font-family="Bitter, serif" font-weight="700" font-size="13">${b.val.toFixed(2)} ल.</text>`;
+          out += `<text x="${x + bw / 2}" y="${padT + plotH + 18}" text-anchor="middle" fill="var(--on-surface-variant)" font-family="Noto Sans Devanagari, sans-serif" font-size="11">${b.label}</text>`;
+          if (b.group) {
+            out += `<text x="${x + slotW}" y="${padT + 10}" text-anchor="middle" fill="var(--primary)" font-family="Noto Sans Devanagari, sans-serif" font-weight="700" font-size="12">${b.group}</text>`;
+          }
+        });
+        svg.innerHTML = out;
+        return;
+      }
+
+      // Beats 1–4: Monthly Market Share Line / Bar Series (0–100%)
+      const yTicks = [0, 25, 50, 75, 100];
+      yTicks.forEach((t) => {
+        const y = padT + plotH - (t / 100) * plotH;
+        out += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="${t === 0 ? 'var(--on-surface)' : 'var(--outline-variant)'}" stroke-width="1"/>`;
+        out += `<text x="${padL - 8}" y="${y + 4}" text-anchor="end" fill="var(--on-surface-variant)" font-family="Bitter, serif" font-size="11">${t}%</text>`;
+      });
+
+      const stepX = plotW / (MONTHS.length - 1);
+      MONTHS.forEach((m, idx) => {
+        const x = padL + idx * stepX;
+        out += `<text x="${x}" y="${padT + plotH + 20}" text-anchor="middle" fill="var(--on-surface-variant)" font-family="Noto Sans Devanagari, sans-serif" font-size="11">${m}</text>`;
+      });
+
+      function buildPolyline(arr, color, width, dashed) {
+        const pts = arr.map((v, idx) => `${padL + idx * stepX},${padT + plotH - (v / 100) * plotH}`).join(` `);
+        const dashAttr = dashed ? ` stroke-dasharray="5 4"` : ``;
+        return `<polyline fill="none" stroke="${color}" stroke-width="${width}"${dashAttr} points="${pts}"/>`;
+      }
+
+      function buildDots(arr, color) {
+        return arr.map((v, idx) => {
+          const cx = padL + idx * stepX;
+          const cy = padT + plotH - (v / 100) * plotH;
+          return `<circle cx="${cx}" cy="${cy}" r="3.2" fill="${color}"/>`;
+        }).join(``);
+      }
+
+      const duopolyArr = INDIGO_M.map((v, idx) => +(v + AI_M[idx]).toFixed(1));
+
+      if (i === 1) {
+        // Focus IndiGo
+        out += buildPolyline(AI_M, `var(--data-context)`, 1.5, false);
+        out += buildPolyline(AKASA_M, `var(--data-context)`, 1.5, false);
+        out += buildPolyline(INDIGO_M, `var(--data-1)`, 2.8, false);
+        out += buildDots(INDIGO_M, `var(--data-1)`);
+        const peakY = padT + plotH - (67.4 / 100) * plotH;
+        const peakX = padL + 6 * stepX;
+        out += `<text x="${peakX}" y="${peakY - 12}" text-anchor="middle" fill="var(--data-1)" font-family="Bitter, serif" font-weight="700" font-size="12">जुलाई शिखर: 67.4%</text>`;
+        out += `<text x="${padL + 9 * stepX - 4}" y="${padT + plotH - (66.2 / 100) * plotH - 12}" text-anchor="end" fill="var(--data-1)" font-family="Noto Sans Devanagari, sans-serif" font-weight="700" font-size="12">इंडिगो: 66.2% (अक्टू)</text>`;
+      } else if (i === 2) {
+        // Focus Duopoly Combined + Air India
+        out += buildPolyline(INDIGO_M, `var(--data-1)`, 2, true);
+        out += buildPolyline(AI_M, `var(--data-2)`, 2.4, false);
+        out += buildDots(AI_M, `var(--data-2)`);
+        out += buildPolyline(duopolyArr, `var(--on-surface)`, 3, false);
+        out += buildDots(duopolyArr, `var(--on-surface)`);
+        out += `<text x="${padL + 9 * stepX}" y="${padT + plotH - (90.7 / 100) * plotH - 10}" text-anchor="end" fill="var(--on-surface)" font-family="Noto Sans Devanagari, sans-serif" font-weight="700" font-size="12">संयुक्त (इंडिगो + एयर इंडिया): 90.7%</text>`;
+        out += `<text x="${padL + 9 * stepX}" y="${padT + plotH - (24.5 / 100) * plotH - 10}" text-anchor="end" fill="var(--data-2)" font-family="Noto Sans Devanagari, sans-serif" font-weight="700" font-size="12">एयर इंडिया समूह: 24.5%</text>`;
+      } else if (i === 3) {
+        // Focus SpiceJet collapse (scaled inset or zoomed clarity on 0-10% band + context)
+        out += buildPolyline(duopolyArr, `var(--data-context)`, 1.5, true);
+        out += buildPolyline(AKASA_M, `var(--data-3)`, 2, false);
+        out += buildPolyline(SPICE_M, `var(--data-1)`, 3, false);
+        out += buildDots(SPICE_M, `var(--data-1)`);
+        // Callout annotation box on chart
+        out += `<rect x="${padL + 8}" y="${padT + 14}" width="265" height="72" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1"/>`;
+        out += `<text x="${padL + 20}" y="${padT + 36}" fill="var(--primary)" font-family="Noto Sans Devanagari, sans-serif" font-weight="700" font-size="12">स्पाइसजेट का पतन (2026)</text>`;
+        out += `<text x="${padL + 20}" y="${padT + 56}" fill="var(--on-surface)" font-family="Noto Sans Devanagari, sans-serif" font-size="11.5">जनवरी: 3.9% → सितंबर: 0.6% → अक्टूबर: 1.0%</text>`;
+        out += `<text x="${padL + 20}" y="${padT + 74}" fill="var(--on-surface-variant)" font-family="Noto Sans Devanagari, sans-serif" font-size="11">3 दिसंबर 2026: संचालन निलंबित</text>`;
+        out += `<text x="${padL + 9 * stepX}" y="${padT + plotH - (6.7 / 100) * plotH - 12}" text-anchor="end" fill="var(--data-3)" font-family="Noto Sans Devanagari, sans-serif" font-weight="700" font-size="11.5">अकासा: 6.7%</text>`;
+      } else {
+        // Beat 4: Full landscape Oct 2026 horizontal breakdown inside the SVG
+        out = ``;
+        const octData = [
+          { name: `इंडिगो`, pct: 66.2, pax: `88.05 ल.`, col: `var(--data-1)` },
+          { name: `एयर इंडिया समूह`, pct: 24.5, pax: `32.63 ल.`, col: `var(--data-2)` },
+          { name: `अकासा एयर`, pct: 6.7, pax: `8.93 ल.`, col: `var(--data-3)` },
+          { name: `स्पाइसजेट (अब बंद)`, pct: 1.0, pax: `1.39 ल.`, col: `var(--data-4)` },
+          { name: `फ्लाई91 + स्टार + अलायंस + इंडियावन`, pct: 1.5, pax: `1.95 ल.`, col: `var(--data-context)` }
+        ];
+        const leftM = 205;
+        const barMaxW = W - leftM - 95;
+        octData.forEach((d, idx) => {
+          const y = 38 + idx * 58;
+          const bw = Math.max(4, (d.pct / 70) * barMaxW);
+          out += `<text x="${leftM - 12}" y="${y + 20}" text-anchor="end" fill="var(--on-surface)" font-family="Noto Sans Devanagari, sans-serif" font-weight="600" font-size="12">${d.name}</text>`;
+          out += `<rect x="${leftM}" y="${y + 4}" width="${bw}" height="24" fill="${d.col}"/>`;
+          out += `<text x="${leftM + bw + 8}" y="${y + 21}" fill="var(--on-surface)" font-family="Bitter, serif" font-weight="700" font-size="12.5">${d.pct.toFixed(1)}% (${d.pax})</text>`;
+        });
+        out += `<line x1="${leftM}" y1="22" x2="${leftM}" y2="328" stroke="var(--on-surface)" stroke-width="1"/>`;
+        out += `<text x="${leftM}" y="346" fill="var(--on-surface-variant)" font-family="Noto Sans Devanagari, sans-serif" font-size="11">अक्टूबर 2026: कुल 132.96 लाख यात्री (स्रोत: DGCA)</text>`;
+      }
+
+      svg.innerHTML = out;
+    }
+
+    function jumpScrolly(idx) {
+      renderGraphic(idx);
+      const stepEl = document.querySelector(`.step[data-step="${idx}"]`);
+      if (stepEl) {
+        stepEl.scrollIntoView({ behavior: `smooth`, block: `center` });
+      }
+    }
+
+    // ── DATA: 11 Shuttered Airlines ──────────────────────────────────────────
+    const SHUTDOWNS = [
+      { name: `एयर पेगासस (Air Pegasus)`, reason: `विमान पट्टाधारक (Lessor) द्वारा वापस ले लिए गए।`, cat: `lessor`, catLabel: `विमान वापसी` },
+      { name: `एयर कोस्टा (Air Costa)`, reason: `विमान पट्टाधारक (Lessor) द्वारा वापस ले लिए गए।`, cat: `lessor`, catLabel: `विमान वापसी` },
+      { name: `एयर कार्निवल (Air Carnival)`, reason: `विमान पट्टाधारक (Lessor) द्वारा वापस ले लिए गए।`, cat: `lessor`, catLabel: `विमान वापसी` },
+      { name: `एयर ओडिशा (Air Odisha)`, reason: `विमान पट्टाधारक (Lessor) द्वारा वापस ले लिए गए।`, cat: `lessor`, catLabel: `विमान वापसी` },
+      { name: `ट्रूजेट (TruJet)`, reason: `विमान पट्टाधारक (Lessor) द्वारा वापस ले लिए गए।`, cat: `lessor`, catLabel: `विमान वापसी` },
+      { name: `फ्लाईबिग (FlyBig)`, reason: `पट्टाधारक द्वारा विमान वापस खींच लिए जाने से संचालन बंद।`, cat: `lessor`, catLabel: `विमान वापसी` },
+      { name: `एयर डेक्कन (Air Deccan)`, reason: `कंपनी के पास कोई विमान शेष नहीं बचा।`, cat: `lessor`, catLabel: `विमान वापसी` },
+      { name: `जेट एयरवेज (Jet Airways)`, reason: `17 अप्रैल 2019 को परिचालन बंद, दिवालिया प्रक्रिया (IBC) चली; 20 मई 2022 को 03.11.2023 तक वैध AOC पुनः जारी हुआ पर कोई उड़ान नहीं भरी।`, cat: `insolvency`, catLabel: `दिवालिया प्रक्रिया` },
+      { name: `जेट लाइट (Jet Lite)`, reason: `जेट एयरवेज की सहायक कंपनी; मूल कंपनी के पतन के साथ संचालन समाप्त।`, cat: `insolvency`, catLabel: `दिवालिया / सहायक` },
+      { name: `गो एयर (Go Air)`, reason: `2 मई 2023 से उड़ानें निलंबित, दिवालिया समाधान प्रक्रिया में गई।`, cat: `insolvency`, catLabel: `दिवालिया प्रक्रिया` },
+      { name: `ज़ूम एयर (Zoom Air)`, reason: `30 जून 2020 के बाद शर्तें पूरी न कर पाने से AOC नहीं बढ़ा; 2023 में एक वर्ष में न्यूनतम 5 विमानों की शर्त पर पुनर्जीवन, शर्त विफल होने पर 2024 में AOC समाप्त।`, cat: `aoc`, catLabel: `नियामक / AOC समाप्त` }
+    ];
+
+    function filterShutdowns(cat, btnEl) {
+      document.querySelectorAll(`[data-filter]`).forEach((b) => b.classList.remove(`is-active`));
+      if (btnEl) btnEl.classList.add(`is-active`);
+
+      const tbody = document.getElementById(`shutdownsTbody`);
+      const note = document.getElementById(`shutdownCountNote`);
+      if (!tbody) return;
+
+      const list = cat === `all` ? SHUTDOWNS : SHUTDOWNS.filter((d) => d.cat === cat);
+      tbody.innerHTML = list.map((d) => `
+        <tr>
+          <td><strong>${d.name}</strong></td>
+          <td>${d.reason}</td>
+          <td><span class="tag">${d.catLabel}</span></td>
+        </tr>
+      `).join(``);
+
+      if (note) {
+        note.textContent = `कुल ${list.length} बंद एयरलाइंस प्रदर्शित हैं (लोकसभा में नागरिक उड्डयन मंत्रालय के लिखित उत्तर के अनुसार)।`;
+      }
+    }
+
+    // ── DATA: Operational Audit (Oct 2026) ───────────────────────────────────
+    const AUDIT_METRICS = {
+      cancellations: {
+        heading: `अक्टूबर 2026: एयरलाइन के अनुसार उड़ान रद्द होने की दर (%)`,
+        standfirst: `राष्ट्रीय औसत 0.84% रहा, लेकिन वित्तीय तनाव से जूझ रही स्पाइसजेट की 18.00% उड़ानें रद्द हुईं।`,
+        source: `रद्दीकरण के कारण: तकनीकी 30.9%, विविध 26.2%, मौसम 23.8%, परिचालन 14.2%, वाणिज्यिक 4.8%।`,
+        unit: `%`,
+        maxVal: 20,
+        items: [
+          { name: `स्पाइसजेट`, val: 18.00, highlight: true },
+          { name: `इंडियावन एयर`, val: 6.99, highlight: false },
+          { name: `अलायंस एयर`, val: 4.01, highlight: false },
+          { name: `स्टार एयर`, val: 1.89, highlight: false },
+          { name: `फ्लाई91`, val: 1.41, highlight: false },
+          { name: `एयर इंडिया समूह`, val: 0.75, highlight: false },
+          { name: `इंडिगो`, val: 0.40, highlight: false },
+          { name: `अकासा एयर`, val: 0.13, highlight: false }
+        ]
+      },
+      otp: {
+        heading: `अक्टूबर 2026: 10 प्रमुख हवाई अड्डों पर समयबद्धता — OTP (%)`,
+        standfirst: `इंडिगो (86.5%) और अकासा (85.9%) शीर्ष पर रहे, जबकि स्पाइसजेट केवल 19.3% (कोच्चि व लखनऊ में 0.0%) उड़ानें ही समय पर चला सकी।`,
+        source: `देरी के कारण: 69% रिएक्शनरी (पिछली उड़ान की देरी का असर), 9% ATC, 6% संचालन, 4% तकनीकी, 4% एयरपोर्ट।`,
+        unit: `%`,
+        maxVal: 100,
+        items: [
+          { name: `इंडिगो`, val: 86.5, highlight: false },
+          { name: `अकासा एयर`, val: 85.9, highlight: false },
+          { name: `एयर इंडिया समूह`, val: 82.3, highlight: false },
+          { name: `अलायंस एयर`, val: 56.7, highlight: false },
+          { name: `स्पाइसजेट`, val: 19.3, highlight: true }
+        ]
+      },
+      delays2h: {
+        heading: `अक्टूबर 2026: 2 घंटे से अधिक विलंबित उड़ानें (%)`,
+        standfirst: `उद्योग का औसत केवल 1.04% था, पर स्पाइसजेट की एक-तिहाई से अधिक (33.78%) उड़ानें दो घंटे से ज़्यादा लेट हुईं।`,
+        source: `स्रोत: DGCA मासिक यातायात रिपोर्ट (अक्टूबर 2026)।`,
+        unit: `%`,
+        maxVal: 38,
+        items: [
+          { name: `स्पाइसजेट`, val: 33.78, highlight: true },
+          { name: `फ्लाई91`, val: 2.85, highlight: false },
+          { name: `अलायंस एयर`, val: 2.47, highlight: false },
+          { name: `स्टार एयर`, val: 1.20, highlight: false },
+          { name: `एयर इंडिया समूह`, val: 0.84, highlight: false },
+          { name: `अकासा एयर`, val: 0.64, highlight: false },
+          { name: `इंडिगो`, val: 0.46, highlight: false },
+          { name: `इंडियावन एयर`, val: 0.00, highlight: false }
+        ]
+      },
+      complaints: {
+        heading: `अक्टूबर 2026: प्रति 10,000 यात्रियों पर शिकायतें`,
+        standfirst: `कुल 2,709 शिकायतें (औसत 2.04 प्रति 10,000)। छोटे बेड़े में संचालन दबाव से अलायंस एयर (109.1) और स्पाइसजेट (6.4) में शिकायत दर सर्वाधिक रही।`,
+        source: `प्रमुख शिकायत कारण: उड़ान समस्या 27.5%, बैगेज 21.9%, रिफंड 21.8%, अन्य 19.9%।`,
+        unit: ``,
+        maxVal: 120,
+        items: [
+          { name: `अलायंस एयर`, val: 109.1, highlight: true },
+          { name: `स्पाइसजेट`, val: 6.4, highlight: true },
+          { name: `एयर इंडिया समूह`, val: 3.8, highlight: false },
+          { name: `फ्लाई91`, val: 3.3, highlight: false },
+          { name: `स्टार एयर`, val: 2.7, highlight: false },
+          { name: `अकासा एयर`, val: 1.9, highlight: false },
+          { name: `इंडिगो`, val: 0.8, highlight: false },
+          { name: `इंडियावन एयर`, val: 0.0, highlight: false }
+        ]
+      }
+    };
+
+    const RDG_DATA = [
+      { airline: `अलायंस एयर`, cat3: `5883.2%`, cat2a: `1007.33%`, cat2: `1974.0%`, fail: false },
+      { airline: `इंडिगो`, cat3: `176.9%`, cat2a: `1.01%`, cat2: `42.0%`, fail: false },
+      { airline: `एयर इंडिया समूह`, cat3: `79.1%`, cat2a: `1.42%`, cat2: `38.1%`, fail: false },
+      { airline: `अकासा एयर`, cat3: `56.6%`, cat2a: `1.20%`, cat2: `30.9%`, fail: false },
+      { airline: `स्पाइसजेट`, cat3: `13.7% (कम)`, cat2a: `0.15% (कम)`, cat2: `52.4%`, fail: true }
+    ];
+
+    function renderRdgTable() {
+      const tbody = document.getElementById(`rdgTbody`);
+      if (!tbody) return;
+      tbody.innerHTML = RDG_DATA.map((r) => `
+        <tr class="${r.fail ? 'is-highlighted' : ''}">
+          <td><strong>${r.airline}</strong></td>
+          <td class="is-num">${r.cat3}</td>
+          <td class="is-num">${r.cat2a}</td>
+          <td class="is-num">${r.cat2}</td>
+        </tr>
+      `).join(``);
+    }
+
+    function setAuditMetric(key, btnEl) {
+      const parent = btnEl ? btnEl.parentElement : null;
+      if (parent) {
+        parent.querySelectorAll(`.btn`).forEach((b) => b.classList.remove(`is-active`));
+        btnEl.classList.add(`is-active`);
+      }
+
+      const data = AUDIT_METRICS[key];
+      if (!data) return;
+
+      const headEl = document.getElementById(`auditChartHeading`);
+      const standEl = document.getElementById(`auditChartStandfirst`);
+      const srcEl = document.getElementById(`auditSourceNote`);
+      const host = document.getElementById(`auditBarHost`);
+
+      if (headEl) headEl.textContent = data.heading;
+      if (standEl) standEl.textContent = data.standfirst;
+      if (srcEl) srcEl.textContent = data.source;
+      if (!host) return;
+
+      const rowH = 38;
+      const svgH = data.items.length * rowH + 24;
+      const leftM = 148;
+      const maxW = 360;
+      let bars = ``;
+
+      data.items.forEach((item, idx) => {
+        const y = 10 + idx * rowH;
+        const bw = item.val === 0 ? 2 : Math.max(4, (item.val / data.maxVal) * maxW);
+        const col = item.highlight ? `var(--data-1)` : `var(--data-2)`;
+        bars += `<text x="${leftM - 10}" y="${y + 18}" text-anchor="end" fill="var(--on-surface)" font-family="Noto Sans Devanagari, sans-serif" font-weight="${item.highlight ? '700' : '600'}" font-size="12">${item.name}</text>`;
+        bars += `<rect x="${leftM}" y="${y + 5}" width="${bw}" height="18" fill="${col}"/>`;
+        bars += `<text x="${leftM + bw + 8}" y="${y + 18}" fill="var(--on-surface)" font-family="Bitter, serif" font-weight="700" font-size="12">${item.val.toFixed(key === 'otp' || key === 'complaints' ? 1 : 2)}${data.unit}</text>`;
+      });
+
+      host.innerHTML = `
+        <svg viewBox="0 0 600 ${svgH}" width="100%" height="${svgH}" role="img" aria-label="${data.heading}">
+          <line x1="${leftM}" y1="4" x2="${leftM}" y2="${svgH - 8}" stroke="var(--on-surface)" stroke-width="1"/>
+          ${bars}
+        </svg>
+      `;
+    }
+
+    // ── INTERACTIVE HHI & DUOPOLY SIMULATOR ──────────────────────────────────
+    let simSpicejetActive = true;
+
+    function syncEntrantFromSlider(val) {
+      const numEl = document.getElementById(`input-entrant`);
+      if (numEl) numEl.value = val;
+      updateSimulator();
+    }
+    function syncEntrantFromNumber(val) {
+      const clamped = Math.max(0, Math.min(25, parseFloat(val) || 0));
+      const slEl = document.getElementById(`slider-entrant`);
+      if (slEl) slEl.value = clamped;
+      updateSimulator();
+    }
+    function syncShiftFromSlider(val) {
+      const numEl = document.getElementById(`input-indigo-shift`);
+      if (numEl) numEl.value = val;
+      updateSimulator();
+    }
+    function syncShiftFromNumber(val) {
+      const clamped = Math.max(20, Math.min(80, parseFloat(val) || 65));
+      const slEl = document.getElementById(`slider-indigo-shift`);
+      if (slEl) slEl.value = clamped;
+      updateSimulator();
+    }
+
+    function toggleSpicejetInSim() {
+      simSpicejetActive = !simSpicejetActive;
+      const btn = document.getElementById(`toggle-spicejet`);
+      if (btn) {
+        btn.textContent = simSpicejetActive
+          ? `स्पाइसजेट सक्रिय (1.0%) — निलंबित करने के लिए क्लिक करें`
+          : `स्पाइसजेट निलंबित (0.0%) — सक्रिय करने के लिए क्लिक करें`;
+        btn.classList.toggle(`is-active`, !simSpicejetActive);
+      }
+      updateSimulator();
+    }
+
+    function applySimPreset(preset, btnEl) {
+      const parent = btnEl ? btnEl.parentElement : null;
+      if (parent) {
+        parent.querySelectorAll(`.btn`).forEach((b) => b.classList.remove(`is-active`));
+        btnEl.classList.add(`is-active`);
+      }
+
+      const slE = document.getElementById(`slider-entrant`);
+      const numE = document.getElementById(`input-entrant`);
+      const slS = document.getElementById(`slider-indigo-shift`);
+      const numS = document.getElementById(`input-indigo-shift`);
+
+      if (preset === `oct2026`) {
+        simSpicejetActive = true;
+        if (slE) slE.value = 0;
+        if (numE) numE.value = 0;
+        if (slS) slS.value = 65;
+        if (numS) numS.value = 65;
+      } else if (preset === `postSpice`) {
+        simSpicejetActive = false;
+        if (slE) slE.value = 0;
+        if (numE) numE.value = 0;
+        if (slS) slS.value = 65;
+        if (numS) numS.value = 65;
+      } else if (preset === `newEntrant`) {
+        simSpicejetActive = false;
+        if (slE) slE.value = 10;
+        if (numE) numE.value = 10;
+        if (slS) slS.value = 65;
+        if (numS) numS.value = 65;
+      }
+
+      const btn = document.getElementById(`toggle-spicejet`);
+      if (btn) {
+        btn.textContent = simSpicejetActive
+          ? `स्पाइसजेट सक्रिय (1.0%) — निलंबित करने के लिए क्लिक करें`
+          : `स्पाइसजेट निलंबित (0.0%) — सक्रिय करने के लिए क्लिक करें`;
+        btn.classList.toggle(`is-active`, !simSpicejetActive);
+      }
+      updateSimulator();
+    }
+
+    function updateSimulator() {
+      const entrantVal = parseFloat((document.getElementById(`slider-entrant`) || {}).value) || 0;
+      const indigoShiftRatio = (parseFloat((document.getElementById(`slider-indigo-shift`) || {}).value) || 65) / 100;
+
+      // Base Oct 2026 shares (sum ~ 99.91, normalized cleanly)
+      let indigo = 66.2;
+      let aiGroup = 24.5;
+      let akasa = 6.7;
+      let spice = simSpicejetActive ? 1.0 : 0.0;
+      const regional = [0.6, 0.6, 0.3, 0.01]; // Star Air, Fly91, Alliance, IndiaOne
+
+      // If SpiceJet is suspended (1.0% freed), redistribute to Indigo & Air India (or Akasa)
+      if (!simSpicejetActive) {
+        indigo += 1.0 * indigoShiftRatio;
+        aiGroup += 1.0 * (1 - indigoShiftRatio);
+      }
+
+      // If new entrant takes entrantVal%, draw proportionally from Indigo & Air India per shift ratio
+      if (entrantVal > 0) {
+        indigo = Math.max(5, indigo - entrantVal * indigoShiftRatio);
+        aiGroup = Math.max(5, aiGroup - entrantVal * (1 - indigoShiftRatio));
+      }
+
+      const shares = [indigo, aiGroup, akasa];
+      if (spice > 0) shares.push(spice);
+      if (entrantVal > 0) shares.push(entrantVal);
+      regional.forEach((r) => shares.push(r));
+
+      const hhi = Math.round(shares.reduce((acc, s) => acc + s * s, 0));
+      const cr2 = +(indigo + aiGroup).toFixed(1);
+      const others = +(100 - cr2).toFixed(1);
+
+      const hhiEl = document.getElementById(`simHhiVal`);
+      const hhiGradeEl = document.getElementById(`simHhiGrade`);
+      const cr2El = document.getElementById(`simCr2Val`);
+      const cr2DeltaEl = document.getElementById(`simCr2Delta`);
+      const othEl = document.getElementById(`simOthersVal`);
+      const chartHost = document.getElementById(`simChartHost`);
+
+      if (hhiEl) hhiEl.textContent = hhi.toLocaleString(`en-IN`);
+      if (hhiGradeEl) {
+        hhiGradeEl.textContent = hhi > 4000
+          ? `अत्यधिक एकाग्र (2,500 से बहुत ऊपर)`
+          : hhi > 2500
+          ? `उच्च संकेंद्रित बाज़ार (>2,500)`
+          : `मध्यम संकेंद्रित बाज़ार`;
+      }
+      if (cr2El) cr2El.textContent = `${cr2}%`;
+      if (cr2DeltaEl) {
+        const diff = +(cr2 - 90.7).toFixed(1);
+        cr2DeltaEl.textContent = diff === 0
+          ? `अक्टूबर 2026 आधार: 90.7%`
+          : `अक्टूबर आधार से ${diff > 0 ? '+' : ''}${diff}% बदलाव`;
+      }
+      if (othEl) othEl.textContent = `${others}%`;
+
+      if (chartHost) {
+        const rows = [
+          { label: `इंडिगो`, val: indigo, col: `var(--data-1)` },
+          { label: `एयर इंडिया समूह`, val: aiGroup, col: `var(--data-2)` },
+          { label: `अकासा एयर`, val: akasa, col: `var(--data-3)` }
+        ];
+        if (entrantVal > 0) rows.push({ label: `नया प्रवेशक`, val: entrantVal, col: `var(--data-4)` });
+        if (spice > 0) rows.push({ label: `स्पाइसजेट`, val: spice, col: `var(--data-context)` });
+        rows.push({ label: `क्षेत्रीय (4 एयरलाइंस)`, val: 1.51, col: `var(--data-context)` });
+
+        const svgH = rows.length * 36 + 18;
+        const leftM = 152;
+        const maxW = 340;
+        const bars = rows.map((r, idx) => {
+          const y = 8 + idx * 36;
+          const bw = Math.max(4, (r.val / 75) * maxW);
+          return `
+            <text x="${leftM - 10}" y="${y + 18}" text-anchor="end" fill="var(--on-surface)" font-family="Noto Sans Devanagari, sans-serif" font-weight="600" font-size="12">${r.label}</text>
+            <rect x="${leftM}" y="${y + 5}" width="${bw}" height="18" fill="${r.col}"/>
+            <text x="${leftM + bw + 8}" y="${y + 18}" fill="var(--on-surface)" font-family="Bitter, serif" font-weight="700" font-size="12">${r.val.toFixed(1)}%</text>
+          `;
+        }).join(``);
+
+        chartHost.innerHTML = `
+          <svg viewBox="0 0 580 ${svgH}" width="100%" height="${svgH}" role="img" aria-label="बाज़ार हिस्सेदारी सिम्युलेटर चार्ट">
+            <line x1="${leftM}" y1="4" x2="${leftM}" y2="${svgH - 6}" stroke="var(--on-surface)" stroke-width="1"/>
+            ${bars}
+          </svg>
+        `;
+      }
+    }
+
+    // ── DOCUMENTARY PRODUCTION SEGMENTS ──────────────────────────────────────
+    const DOC_SEGMENTS = [
+      {
+        title: `खंड 1: खामोश रनवे और 11 कब्रें`,
+        time: `00:00 – 09:00 मिनट`,
+        focus: `अभिलेखीय फुटेज और संसदीय साक्ष्य`,
+        summary: `जेट एयरवेज (2019), गो एयर (2023) और ज़ूम एयर (2024) से लेकर दिसंबर 2026 में स्पाइसजेट के थमने तक की यात्रा। लोकसभा में मंत्री मुरलीधर मोहोल के उत्तर के जरिए समझना कि क्यों 7 क्षेत्रीय व कम-लागत वाली एयरलाइंस को पट्टाधारकों ने उनके विमान छीनकर ज़मीन पर उतार दिया।`,
+        visuals: `प्रमुख दृश्य: बंद हुई 11 एयरलाइंस की समयरेखा, जेट एयरवेज के निष्क्रिय AOC (2022–23) के दस्तावेज़, और पूर्व कर्मचारियों के साक्षात्कार।`
+      },
+      {
+        title: `खंड 2: 90.5% का द्वयाधिकार`,
+        time: `09:00 – 19:00 मिनट`,
+        focus: `डेटा विज़ुअलाइज़ेशन और विलय विश्लेषण`,
+        summary: `AIX कनेक्ट का एयर इंडिया एक्सप्रेस में और विस्तारा का एयर इंडिया में विलय कैसे एक दो-ध्रुवीय बाज़ार बनाता है। DGCA के 2026 के आंकड़ों से पड़ताल कि जब यात्री वृद्धि -1.27% है, तब भी इंडिगो की हिस्सेदारी 67.4% के शिखर को कैसे छूती है।`,
+        visuals: `प्रमुख दृश्य: जनवरी–अक्टूबर 2026 का मासिक बाज़ार हिस्सेदारी ग्राफ, HHI संकेंद्रण सूचकांक (5,028), और एयरपोर्ट स्लॉट व किराया बकेट विश्लेषण।`
+      },
+      {
+        title: `खंड 3: यात्री और कर्मचारी की कीमत`,
+        time: `19:00 – 28:00 मिनट`,
+        focus: `खोजी रिपोर्टिंग और जमीनी साक्षात्कार`,
+        summary: `अक्टूबर 2026 की DGCA रिपोर्ट के पीछे छिपा मानवीय संकट: 18% रद्दीकरण, 33.78% उड़ानों में 2 घंटे से ज़्यादा देरी, 69% रिएक्शनरी विलंब और रिफंड की 21.8% शिकायतें। क्षेत्रीय कनेक्टिविटी (RDG) में स्पाइसजेट की विफलता और बकाया वेतन के लिए जूझते पायलट व केबिन क्रू।`,
+        visuals: `प्रमुख दृश्य: कोच्चि और लखनऊ में 0.0% OTP के प्रभाव, RDG अनुपालन तालिका, और श्रम कानूनों के हवाले से मंत्रालय की दूरी पर सवाल।`
+      },
+      {
+        title: `खंड 4: नियामक, नए नियम और कॉर्पोरेट सत्ता`,
+        time: `28:00 – 36:00 मिनट`,
+        focus: `DGCA, CCI और SEBI की जवाबदेही`,
+        summary: `जब बाज़ार में केवल दो दिग्गज बचते हैं और एक अन्य विशाल समूह (अडानी एंटरप्राइजेज पर BSE की पूछताछ व नए प्रवेश हेतु पायलट-फ्लीट नियम ढीले करने की चर्चा) के प्रवेश की अटकलें हों, तो CCI (इंटरग्लोब प्रकरण 44/2025), SEBI के UPSI प्रकटीकरण नियम और DGCA की निगरानी कितनी स्वतंत्र व प्रभावी है?`,
+        visuals: `प्रमुख दृश्य: तीनों नियामकों के सार्वजनिक नोटिस, नीति निर्माताओं के साथ साक्षात्कार और "आसमान किसका है?" पर अंतिम निष्कर्ष।`
+      }
+    ];
+
+    function selectDocSegment(idx, btnEl) {
+      document.querySelectorAll(`.seg-btn`).forEach((b) => b.classList.remove(`is-active`));
+      if (btnEl) btnEl.classList.add(`is-active`);
+
+      const detail = document.getElementById(`docSegmentDetail`);
+      const seg = DOC_SEGMENTS[idx];
+      if (!detail || !seg) return;
+
+      detail.innerHTML = `
+        <span class="tag">${seg.focus} · ${seg.time}</span>
+        <h3 style="margin-top: var(--space-xs);">${seg.title}</h3>
+        <p>${seg.summary}</p>
+        <p style="margin-bottom: 0; color: var(--on-surface-variant); border-top: var(--rule-column); padding-top: var(--space-sm);">
+          ${seg.visuals}
+        </p>
+      `;
+    }
+
+    // ── INITIALIZATION ───────────────────────────────────────────────────────
+    (function init() {
+      // Build Scrollytelling Steps
+      const stepsEl = document.getElementById(`steps`);
+      if (stepsEl) {
+        SCROLLY_STEPS.forEach((s, i) => {
+          stepsEl.insertAdjacentHTML(`beforeend`, `
+            <div class="step" data-step="${i}">
+              <div class="step-card">
+                <div class="step-idx">चरण ${i + 1} / ${SCROLLY_STEPS.length}</div>
+                <h3>${s.title}</h3>
+                <p style="margin-bottom: 0;">${s.body}</p>
+              </div>
+            </div>
+          `);
+        });
+      }
+
+      buildGraphic();
+      renderGraphic(0);
+
+      const stepNodes = document.querySelectorAll(`.scrolly .step`);
+      function activateStep(i) {
+        stepNodes.forEach((n) => n.classList.remove(`is-active`));
+        if (stepNodes[i]) stepNodes[i].classList.add(`is-active`);
+        renderGraphic(i);
+      }
+
+      if (window.scrollama && stepNodes.length > 0) {
+        const sc = scrollama();
+        sc.setup({ step: `.scrolly .step`, offset: 0.55 }).onStepEnter(({ index }) => activateStep(index));
+        window.addEventListener(`resize`, sc.resize);
+      } else if (stepNodes.length > 0) {
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach((e) => {
+            if (e.isIntersecting) activateStep(+e.target.dataset.step);
+          });
+        }, { rootMargin: `-45% 0px -45% 0px`, threshold: 0 });
+        stepNodes.forEach((n) => io.observe(n));
+      }
+
+      // Initialize Chapter 2, 3, 4, 5 views
+      filterShutdowns(`all`, document.querySelector(`[data-filter="all"]`));
+      renderRdgTable();
+      setAuditMetric(`cancellations`, document.querySelector(`#chapter-audit .btn`));
+      updateSimulator();
+      selectDocSegment(0, document.querySelector(`.seg-btn`));
+
+      // One-shot in-flow section reveals
+      const revealNodes = document.querySelectorAll(`.reveal-on-scroll`);
+      if (`IntersectionObserver` in window) {
+        const revIo = new IntersectionObserver((entries, obs) => {
+          entries.forEach((e) => {
+            if (!e.isIntersecting) return;
+            e.target.classList.add(`is-visible`);
+            obs.unobserve(e.target);
+          });
+        }, { threshold: 0.1 });
+        revealNodes.forEach((el) => revIo.observe(el));
+      } else {
+        revealNodes.forEach((el) => el.classList.add(`is-visible`));
+      }
+
+      // Highlight active chapter nav link on click
+      const navLinks = document.querySelectorAll(`.edition-nav a`);
+      navLinks.forEach((link) => {
+        link.addEventListener(`click`, () => {
+          navLinks.forEach((l) => l.classList.remove(`is-current`));
+          link.classList.add(`is-current`);
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
